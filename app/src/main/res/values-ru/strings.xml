@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Central Asia</string>
+    <string name="brand_name_en">CENTRAL ASIA</string>
+    <string name="brand_slogan">Поездки и бизнес в Центральной Азии — проще</string>
+    <string name="tab_home">Главная</string>
+    <string name="tab_services">Услуги</string>
+    <string name="tab_favorites">Избранное</string>
+    <string name="tab_profile">Профиль</string>
+</resources>
