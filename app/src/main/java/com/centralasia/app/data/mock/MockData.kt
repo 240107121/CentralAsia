@@ -1,0 +1,365 @@
+package com.centralasia.app.data.mock
+
+import com.centralasia.app.data.model.City
+import com.centralasia.app.data.model.ServiceCategory
+import com.centralasia.app.data.model.ServiceItem
+import com.centralasia.app.data.model.Spec
+
+/**
+ * Phase-1 demo data.
+ *
+ * IMPORTANT: none of these are real people, vehicles, listings, reviews or prices.
+ * Names are placeholders ("示例"), prices are illustrative and every screen shows a
+ * "演示数据" notice. Real data will replace this object once the business backend exists.
+ * Photos are stock photography (Unsplash) used only to show the layout.
+ */
+object MockData {
+
+    private fun unsplash(id: String) =
+        "https://images.unsplash.com/photo-$id?w=1200&q=80&auto=format&fit=crop"
+
+    /** Banner image for each category on the Services page. */
+    val categoryImages: Map<ServiceCategory, String> = mapOf(
+        ServiceCategory.TRANSLATION to unsplash("1521737604893-d14cc237f11d"),
+        ServiceCategory.FLEET to unsplash("1503376780353-7e6692767b70"),
+        ServiceCategory.PROPERTY to unsplash("1560448204-e02f11c3d0e2"),
+        ServiceCategory.LOCAL to unsplash("1436491865332-7a61a109cc05"),
+    )
+
+    private val translators = listOf(
+        ServiceItem(
+            id = "t1",
+            category = ServiceCategory.TRANSLATION,
+            title = "翻译顾问 A（示例）",
+            subtitle = "中文 / 俄语 · 商务谈判方向",
+            city = City.ALMATY,
+            imageUrl = null,
+            avatarText = "A",
+            tags = listOf("商务谈判", "会议翻译", "商务陪同"),
+            price = 1200,
+            priceUnit = "天",
+            specs = listOf(
+                Spec("语言能力", "中文（母语）· 俄语（专业级）"),
+                Spec("服务城市", "阿拉木图"),
+                Spec("擅长领域", "商务谈判、合同沟通、能源与贸易"),
+                Spec("工作经验", "示例：8 年"),
+            ),
+            description = "示例简介：长期从事中俄双语商务沟通，熟悉商务礼仪与谈判流程，可提供会前资料准备与会后纪要整理。",
+            highlights = listOf("会前术语准备", "可提供会议纪要", "熟悉合同类文件沟通"),
+        ),
+        ServiceItem(
+            id = "t2",
+            category = ServiceCategory.TRANSLATION,
+            title = "翻译顾问 B（示例）",
+            subtitle = "中文 / 哈萨克语 / 俄语 · 展会方向",
+            city = City.ALMATY,
+            imageUrl = null,
+            avatarText = "B",
+            tags = listOf("展会翻译", "商务陪同", "出行陪同"),
+            price = 900,
+            priceUnit = "天",
+            specs = listOf(
+                Spec("语言能力", "中文 · 哈萨克语 · 俄语"),
+                Spec("服务城市", "阿拉木图"),
+                Spec("擅长领域", "展会接待、客户拜访、工厂考察"),
+                Spec("工作经验", "示例：5 年"),
+            ),
+            description = "示例简介：熟悉阿拉木图主要展馆与商务区，适合展会期间的全天陪同与客户接待。",
+            highlights = listOf("三语沟通", "熟悉展会流程", "可配合用车服务"),
+        ),
+        ServiceItem(
+            id = "t3",
+            category = ServiceCategory.TRANSLATION,
+            title = "翻译顾问 C（示例）",
+            subtitle = "中文 / 俄语 / 英语 · 会议方向",
+            city = City.ASTANA,
+            imageUrl = null,
+            avatarText = "C",
+            tags = listOf("会议翻译", "商务谈判"),
+            price = 1500,
+            priceUnit = "天",
+            specs = listOf(
+                Spec("语言能力", "中文 · 俄语 · 英语"),
+                Spec("服务城市", "阿斯塔纳"),
+                Spec("擅长领域", "政务会议、论坛、交替传译"),
+                Spec("工作经验", "示例：10 年"),
+            ),
+            description = "示例简介：擅长正式会议与论坛场合的交替传译，注重术语准确与表达得体。",
+            highlights = listOf("正式场合经验", "交替传译", "可提前审阅讲稿"),
+        ),
+        ServiceItem(
+            id = "t4",
+            category = ServiceCategory.TRANSLATION,
+            title = "翻译顾问 D（示例）",
+            subtitle = "中文 / 俄语 · 生活与出行",
+            city = City.ASTANA,
+            imageUrl = null,
+            avatarText = "D",
+            tags = listOf("生活翻译", "出行陪同"),
+            price = 600,
+            priceUnit = "天",
+            specs = listOf(
+                Spec("语言能力", "中文 · 俄语"),
+                Spec("服务城市", "阿斯塔纳"),
+                Spec("擅长领域", "就医陪同、租房沟通、办理手续"),
+                Spec("工作经验", "示例：4 年"),
+            ),
+            description = "示例简介：适合初到哈萨克斯坦的中国用户，协助完成日常生活中的沟通事项。",
+            highlights = listOf("日常事务协助", "耐心细致", "可按半天预约"),
+        ),
+    )
+
+    private val vehicles = listOf(
+        ServiceItem(
+            id = "v1",
+            category = ServiceCategory.FLEET,
+            title = "Porsche Panamera（示例车型）",
+            subtitle = "行政轿车 · 商务接待",
+            city = City.ALMATY,
+            imageUrl = unsplash("1503376780353-7e6692767b70"),
+            tags = listOf("商务接待", "专车服务", "机场接送"),
+            price = 2800,
+            priceUnit = "天",
+            specs = listOf(
+                Spec("品牌型号", "Porsche Panamera"),
+                Spec("座位数量", "4 座"),
+                Spec("行李容量", "2 件 24 寸行李箱"),
+                Spec("服务城市", "阿拉木图"),
+            ),
+            description = "示例介绍：适合重要客户接待与商务出行，配备专业司机，可按半天或全天预约。",
+            highlights = listOf("专业司机", "车内饮用水", "可提前确认行程"),
+        ),
+        ServiceItem(
+            id = "v2",
+            category = ServiceCategory.FLEET,
+            title = "Audi A6 Avant（示例车型）",
+            subtitle = "商务旅行车 · 机场接送",
+            city = City.ALMATY,
+            imageUrl = unsplash("1606664515524-ed2f786a0bd6"),
+            tags = listOf("机场接送", "市内用车", "专车服务"),
+            price = 450,
+            priceUnit = "次",
+            specs = listOf(
+                Spec("品牌型号", "Audi A6 Avant"),
+                Spec("座位数量", "4 座"),
+                Spec("行李容量", "3 件 24 寸行李箱"),
+                Spec("服务城市", "阿拉木图"),
+            ),
+            description = "示例介绍：机场接送首选，行李空间充足，司机举牌接机。",
+            highlights = listOf("举牌接机", "航班延误等候", "行李空间大"),
+        ),
+        ServiceItem(
+            id = "v3",
+            category = ServiceCategory.FLEET,
+            title = "Range Rover Sport（示例车型）",
+            subtitle = "豪华 SUV · 包车与跨城",
+            city = City.ASTANA,
+            imageUrl = unsplash("1563720223185-11003d516935"),
+            tags = listOf("包车服务", "跨城咨询", "商务接待"),
+            price = 3200,
+            priceUnit = "天",
+            specs = listOf(
+                Spec("品牌型号", "Range Rover Sport"),
+                Spec("座位数量", "5 座"),
+                Spec("行李容量", "3 件 28 寸行李箱"),
+                Spec("服务城市", "阿斯塔纳"),
+            ),
+            description = "示例介绍：适合冬季出行与长距离包车，舒适性与通过性兼顾。",
+            highlights = listOf("冬季出行无忧", "支持跨城咨询", "全天包车"),
+        ),
+        ServiceItem(
+            id = "v4",
+            category = ServiceCategory.FLEET,
+            title = "Ford Expedition（示例车型）",
+            subtitle = "7 座 SUV · 团队出行",
+            city = City.ASTANA,
+            imageUrl = unsplash("1533473359331-0135ef1b58bf"),
+            tags = listOf("包车服务", "机场接送", "市内用车"),
+            price = 2200,
+            priceUnit = "天",
+            specs = listOf(
+                Spec("品牌型号", "Ford Expedition"),
+                Spec("座位数量", "7 座"),
+                Spec("行李容量", "5 件 24 寸行李箱"),
+                Spec("服务城市", "阿斯塔纳"),
+            ),
+            description = "示例介绍：适合 4–6 人商务考察团队，一车出行更高效。",
+            highlights = listOf("大空间", "团队出行", "可配翻译同行"),
+        ),
+    )
+
+    private val properties = listOf(
+        ServiceItem(
+            id = "p1",
+            category = ServiceCategory.PROPERTY,
+            title = "金融中心景观公寓（示例房源）",
+            subtitle = "2 室 1 厅 · 86 ㎡ · 精装",
+            city = City.ALMATY,
+            imageUrl = unsplash("1560448204-e02f11c3d0e2"),
+            tags = listOf("高品质公寓", "房屋租赁"),
+            price = 9800,
+            priceUnit = "月",
+            specs = listOf(
+                Spec("所在城市", "阿拉木图"),
+                Spec("地理位置", "示例：金融商务区附近"),
+                Spec("房屋面积", "86 ㎡"),
+                Spec("户型", "2 室 1 厅 1 卫"),
+            ),
+            description = "示例介绍：采光良好，家具家电齐全，步行可达商务区，适合中长期商务居住。",
+            highlights = listOf("拎包入住", "近商务区", "可视频看房"),
+        ),
+        ServiceItem(
+            id = "p2",
+            category = ServiceCategory.PROPERTY,
+            title = "静谧一居室（示例房源）",
+            subtitle = "1 室 1 厅 · 52 ㎡ · 精装",
+            city = City.ALMATY,
+            imageUrl = unsplash("1522708323590-d24dbb6b0267"),
+            tags = listOf("房屋租赁", "高品质公寓"),
+            price = 5200,
+            priceUnit = "月",
+            specs = listOf(
+                Spec("所在城市", "阿拉木图"),
+                Spec("地理位置", "示例：市中心住宅区"),
+                Spec("房屋面积", "52 ㎡"),
+                Spec("户型", "1 室 1 厅 1 卫"),
+            ),
+            description = "示例介绍：适合单人长期居住，周边生活配套完善。",
+            highlights = listOf("生活便利", "安静", "支持月付"),
+        ),
+        ServiceItem(
+            id = "p3",
+            category = ServiceCategory.PROPERTY,
+            title = "左岸新区公寓（示例房源）",
+            subtitle = "3 室 2 厅 · 120 ㎡",
+            city = City.ASTANA,
+            imageUrl = unsplash("1545324418-cc1a3fa10c00"),
+            tags = listOf("高品质公寓", "实地看房"),
+            price = 12800,
+            priceUnit = "月",
+            specs = listOf(
+                Spec("所在城市", "阿斯塔纳"),
+                Spec("地理位置", "示例：左岸新区"),
+                Spec("房屋面积", "120 ㎡"),
+                Spec("户型", "3 室 2 厅 2 卫"),
+            ),
+            description = "示例介绍：适合家庭或驻外团队居住，可安排实地看房。",
+            highlights = listOf("家庭友好", "地下停车", "可实地看房"),
+        ),
+        ServiceItem(
+            id = "p4",
+            category = ServiceCategory.PROPERTY,
+            title = "商务区办公空间（示例房源）",
+            subtitle = "整层办公 · 420 ㎡",
+            city = City.ASTANA,
+            imageUrl = unsplash("1497366216548-37526070297c"),
+            tags = listOf("商业地产", "房产咨询"),
+            price = null,
+            priceUnit = "",
+            specs = listOf(
+                Spec("所在城市", "阿斯塔纳"),
+                Spec("地理位置", "示例：商务区写字楼"),
+                Spec("房屋面积", "420 ㎡"),
+                Spec("户型", "开放式办公"),
+            ),
+            description = "示例介绍：适合中国企业设立当地办事处，顾问可协助了解租赁流程。",
+            highlights = listOf("企业办公", "租赁流程咨询", "价格面议"),
+        ),
+        ServiceItem(
+            id = "p5",
+            category = ServiceCategory.PROPERTY,
+            title = "写字楼投资咨询（示例）",
+            subtitle = "商业地产 · 购置咨询",
+            city = City.ALMATY,
+            imageUrl = unsplash("1486406146926-c627a92ad1ab"),
+            tags = listOf("商业地产", "房产咨询"),
+            price = null,
+            priceUnit = "",
+            specs = listOf(
+                Spec("所在城市", "阿拉木图"),
+                Spec("地理位置", "示例：商务核心区"),
+                Spec("房屋面积", "按需匹配"),
+                Spec("户型", "商业写字楼"),
+            ),
+            description = "示例介绍：为有购置需求的企业提供信息对接与实地考察安排。",
+            highlights = listOf("需求匹配", "实地考察", "顾问一对一"),
+        ),
+    )
+
+    private val localServices = listOf(
+        ServiceItem(
+            id = "l1",
+            category = ServiceCategory.LOCAL,
+            title = "商务考察行程协助",
+            subtitle = "考察路线 · 企业拜访 · 行程安排",
+            city = City.ALMATY,
+            imageUrl = unsplash("1556761175-5973dc0f32e7"),
+            tags = listOf("商务考察", "资源对接"),
+            price = null,
+            priceUnit = "",
+            specs = listOf(
+                Spec("服务城市", "阿拉木图 / 阿斯塔纳"),
+                Spec("服务方式", "顾问一对一沟通"),
+                Spec("适合人群", "企业考察团队"),
+            ),
+            description = "根据考察目的协助规划行程，可组合翻译与用车服务。",
+            highlights = listOf("行程规划", "可组合翻译和用车", "人工确认"),
+        ),
+        ServiceItem(
+            id = "l2",
+            category = ServiceCategory.LOCAL,
+            title = "本地资源对接",
+            subtitle = "供应商 · 合作伙伴 · 专业机构",
+            city = City.ASTANA,
+            imageUrl = unsplash("1521737604893-d14cc237f11d"),
+            tags = listOf("资源对接", "商务考察"),
+            price = null,
+            priceUnit = "",
+            specs = listOf(
+                Spec("服务城市", "阿斯塔纳 / 阿拉木图"),
+                Spec("服务方式", "提交需求后人工对接"),
+                Spec("适合人群", "企业与创业者"),
+            ),
+            description = "提交您的合作需求，平台顾问协助了解当地相关资源。",
+            highlights = listOf("需求梳理", "人工对接", "全程中文沟通"),
+        ),
+        ServiceItem(
+            id = "l3",
+            category = ServiceCategory.LOCAL,
+            title = "出行咨询",
+            subtitle = "签证信息 · 航班 · 城市交通",
+            city = City.ALMATY,
+            imageUrl = unsplash("1436491865332-7a61a109cc05"),
+            tags = listOf("出行咨询"),
+            price = null,
+            priceUnit = "",
+            specs = listOf(
+                Spec("服务城市", "阿拉木图 / 阿斯塔纳"),
+                Spec("服务方式", "在线咨询"),
+                Spec("适合人群", "首次前往中亚的用户"),
+            ),
+            description = "出发前的出行问题，可以先在这里咨询。具体政策以官方信息为准。",
+            highlights = listOf("出发前咨询", "中文沟通", "以官方信息为准"),
+        ),
+        ServiceItem(
+            id = "l4",
+            category = ServiceCategory.LOCAL,
+            title = "日常生活咨询",
+            subtitle = "租房 · 就医 · 办理手续",
+            city = City.ASTANA,
+            imageUrl = unsplash("1502672260266-1c1ef2d93688"),
+            tags = listOf("本地生活", "生活服务"),
+            price = null,
+            priceUnit = "",
+            specs = listOf(
+                Spec("服务城市", "阿斯塔纳 / 阿拉木图"),
+                Spec("服务方式", "在线咨询 + 可预约陪同"),
+                Spec("适合人群", "在中亚工作和生活的中国人"),
+            ),
+            description = "在当地生活遇到的问题，可以提交咨询，由平台顾问跟进。",
+            highlights = listOf("生活问题咨询", "可预约陪同", "人工跟进"),
+        ),
+    )
+
+    val items: List<ServiceItem> = translators + vehicles + properties + localServices
+}
