@@ -125,7 +125,7 @@ Entry: **Profile → Background Tasks**. The screen shows the live `WorkInfo` st
 | Requirement | Where |
 |---|---|
 | MVVM | Every screen = Composable Screen + ViewModel (`StateFlow`); data only comes from repositories |
-| Navigation | `ui/navigation/Routes.kt` + `CentralAsiaRoot.kt`: 4 bottom tabs + 11 secondary screens, route arguments |
+| Navigation | `ui/navigation/Routes.kt` + `CentralAsiaRoot.kt`: 4 bottom tabs + 9 secondary screens, route arguments |
 | API | Open-Meteo, ExchangeRate-API, World Bank (Requirement 8) |
 | Room | CRUD for favorites and booking / inquiry records (Requirement 9); also read by the reminder worker |
 | DataStore | City, sort order, nickname, reminder switch, offline weather cache |
