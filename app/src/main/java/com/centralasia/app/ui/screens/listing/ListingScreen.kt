@@ -68,7 +68,7 @@ fun ListingScreen(
                 AppSearchField(
                     value = state.query,
                     onValueChange = viewModel::onQueryChange,
-                    placeholder = "在${state.category.title}中搜索",
+                    placeholder = "Search in ${state.category.title}",
                     modifier = Modifier.padding(horizontal = Spacing.page),
                 )
             }
@@ -78,7 +78,7 @@ fun ListingScreen(
                     selected = state.city,
                     label = { it.zh },
                     onSelect = viewModel::onCityChange,
-                    allLabel = "全部城市",
+                    allLabel = "All cities",
                 )
             }
             item {
@@ -87,7 +87,7 @@ fun ListingScreen(
                     selected = state.tag,
                     label = { it },
                     onSelect = viewModel::onTagChange,
-                    allLabel = "全部类型",
+                    allLabel = "All types",
                 )
             }
             item {
@@ -98,7 +98,7 @@ fun ListingScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        "共 ${state.items.size} 项",
+                        "${state.items.size} items",
                         style = MaterialTheme.typography.bodySmall,
                         color = BrandColors.TextTertiary,
                         modifier = Modifier.weight(1f),
@@ -109,10 +109,10 @@ fun ListingScreen(
             if (state.items.isEmpty()) {
                 item {
                     EmptyView(
-                        title = "没有找到符合条件的服务",
-                        message = "试试更换城市或类型，或清除筛选条件",
+                        title = "No matching services",
+                        message = "Try another city or type, or clear the filters",
                         icon = Icons.Outlined.SearchOff,
-                        actionText = if (state.hasFilters) "清除筛选" else null,
+                        actionText = if (state.hasFilters) "Clear filters" else null,
                         onAction = viewModel::clearFilters,
                     )
                 }

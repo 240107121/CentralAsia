@@ -61,9 +61,9 @@ fun CountriesScreen(
     Scaffold(
         containerColor = Color.White,
         topBar = {
-            AppTopBar("中亚五国概览", onBack = onBack) {
+            AppTopBar("Central Asia at a Glance", onBack = onBack) {
                 IconButton(onClick = viewModel::load) {
-                    Icon(Icons.Outlined.Refresh, contentDescription = "刷新", tint = BrandColors.Ink)
+                    Icon(Icons.Outlined.Refresh, contentDescription = "Refresh", tint = BrandColors.Ink)
                 }
             }
         },
@@ -76,18 +76,18 @@ fun CountriesScreen(
             AppSearchField(
                 value = query,
                 onValueChange = viewModel::onQueryChange,
-                placeholder = "搜索国家或首都",
+                placeholder = "Search country or capital",
                 modifier = Modifier.padding(horizontal = Spacing.page, vertical = Spacing.sm),
             )
             // One composable per UI state
             when (val s = state) {
-                UiState.Loading -> LoadingView(text = "正在从世界银行获取数据…")
+                UiState.Loading -> LoadingView(text = "Loading data from the World Bank…")
                 is UiState.Error -> ErrorView(message = s.message, onRetry = viewModel::load)
                 UiState.Empty -> EmptyView(
-                    title = "没有匹配的国家",
-                    message = if (query.isNotBlank()) "试试其他关键词" else "接口暂未返回数据",
+                    title = "No matching countries",
+                    message = if (query.isNotBlank()) "Try another keyword" else "The API returned no data",
                     icon = Icons.Outlined.SearchOff,
-                    actionText = if (query.isNotBlank()) "清除搜索" else "重新加载",
+                    actionText = if (query.isNotBlank()) "Clear search" else "Reload",
                     onAction = { if (query.isNotBlank()) viewModel.onQueryChange("") else viewModel.load() },
                 )
                 is UiState.Success -> LazyColumn(
@@ -97,7 +97,7 @@ fun CountriesScreen(
                     items(s.data, key = { it.iso2 }) { CountryCard(it) }
                     item {
                         Text(
-                            "数据来源：World Bank Open Data API · 国旗：flagcdn.com",
+                            "Source: World Bank Open Data API · Flags: flagcdn.com",
                             style = MaterialTheme.typography.bodySmall,
                             color = BrandColors.TextTertiary,
                         )
@@ -116,7 +116,7 @@ private fun CountryCard(country: Country) {
                 // Flag image URL → loaded with Coil
                 RemoteImage(
                     url = country.flagUrl,
-                    contentDescription = "${country.nameZh}国旗",
+                    contentDescription = "Flag of ${country.nameZh}",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .width(54.dp)
@@ -131,12 +131,12 @@ private fun CountryCard(country: Country) {
                 }
             }
             Spacer(Modifier.height(Spacing.sm))
-            InfoRow("首都", country.capital.ifBlank { "—" })
+            InfoRow("Capital", country.capital.ifBlank { "—" })
             InfoRow(
-                "人口",
-                country.population?.let { "${Formatters.population(it)}（${country.populationYear} 年）" } ?: "—",
+                "Population",
+                country.population?.let { "${Formatters.population(it)} (${country.populationYear})" } ?: "—",
             )
-            InfoRow("收入水平", country.incomeLevel.ifBlank { "—" })
+            InfoRow("Income level", country.incomeLevel.ifBlank { "—" })
         }
     }
 }

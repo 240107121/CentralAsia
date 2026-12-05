@@ -32,8 +32,8 @@ class LoginViewModel(private val preferencesRepository: UserPreferencesRepositor
     fun login() {
         val s = _state.value
         val error = when {
-            s.nickname.isBlank() -> "请输入昵称"
-            !s.agreed -> "请先阅读并同意用户协议和隐私政策"
+            s.nickname.isBlank() -> "Please enter a nickname"
+            !s.agreed -> "Please read and accept the Terms of Service and Privacy Policy"
             else -> null
         }
         if (error != null) {

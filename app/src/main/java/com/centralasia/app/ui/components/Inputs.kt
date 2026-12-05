@@ -90,7 +90,7 @@ fun AppSearchField(
         }
         if (value.isNotEmpty()) {
             IconButton(onClick = { onValueChange("") }) {
-                Icon(Icons.Outlined.Close, contentDescription = "清除", tint = BrandColors.TextTertiary, modifier = Modifier.size(18.dp))
+                Icon(Icons.Outlined.Close, contentDescription = "Clear", tint = BrandColors.TextTertiary, modifier = Modifier.size(18.dp))
             }
         } else {
             Spacer(Modifier.width(Spacing.md))
@@ -141,7 +141,7 @@ fun AppChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modi
     }
 }
 
-/** Horizontally scrolling chip row with a "全部" option (value = null). */
+/** Horizontally scrolling chip row with a "All" option (value = null). */
 @Composable
 fun <T> ChipRow(
     options: List<T>,
@@ -149,7 +149,7 @@ fun <T> ChipRow(
     label: (T) -> String,
     onSelect: (T?) -> Unit,
     modifier: Modifier = Modifier,
-    allLabel: String? = "全部",
+    allLabel: String? = "All",
 ) {
     LazyRow(
         modifier = modifier,

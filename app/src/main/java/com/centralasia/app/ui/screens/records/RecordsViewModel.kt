@@ -18,7 +18,7 @@ data class RecordsUiState(
     val records: List<BookingEntity> = emptyList(),
 )
 
-/** "我的预约" / "我的咨询": Read, Update (cancel) and Delete on Room records. */
+/** "My Bookings" / "My Inquiries": Read, Update (cancel) and Delete on Room records. */
 class RecordsViewModel(
     savedStateHandle: SavedStateHandle,
     private val bookingRepository: BookingRepository,

@@ -59,7 +59,7 @@ class BookingViewModel(
     private val _state = MutableStateFlow(BookingFormState())
     val state: StateFlow<BookingFormState> = _state.asStateFlow()
 
-    val timeOptions: List<String> = (8..20).map { String.format("%02d:00", it) } + "全天"
+    val timeOptions: List<String> = (8..20).map { String.format("%02d:00", it) } + "All day"
 
     init {
         viewModelScope.launch {
@@ -122,13 +122,13 @@ class BookingViewModel(
     }
 
     private fun validate(s: BookingFormState): Map<BookingField, String> = buildMap {
-        if (s.serviceType.isBlank()) put(BookingField.SERVICE_TYPE, "请选择服务类型")
-        if (s.date.isBlank()) put(BookingField.DATE, "请选择服务日期")
-        if (s.time.isBlank()) put(BookingField.TIME, "请选择服务时间")
-        if (s.location.isBlank()) put(BookingField.LOCATION, "请填写服务地点")
-        if (s.contactName.isBlank()) put(BookingField.CONTACT_NAME, "请填写联系人")
+        if (s.serviceType.isBlank()) put(BookingField.SERVICE_TYPE, "Please choose a service type")
+        if (s.date.isBlank()) put(BookingField.DATE, "Please choose a service date")
+        if (s.time.isBlank()) put(BookingField.TIME, "Please choose a service time")
+        if (s.location.isBlank()) put(BookingField.LOCATION, "Please enter a location")
+        if (s.contactName.isBlank()) put(BookingField.CONTACT_NAME, "Please enter a contact name")
         val phone = s.contactPhone.trim()
-        if (phone.length < 5) put(BookingField.CONTACT_PHONE, "请填写有效的手机号或微信号")
+        if (phone.length < 5) put(BookingField.CONTACT_PHONE, "Please enter a valid phone number or WeChat ID")
     }
 
     /** Create (new record) or Update (edit mode) in Room. */

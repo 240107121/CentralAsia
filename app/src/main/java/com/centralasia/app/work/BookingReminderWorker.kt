@@ -36,12 +36,12 @@ class BookingReminderWorker(
             Notifications.showBookingReminder(
                 context = applicationContext,
                 booking = booking,
-                dayLabel = if (booking.date == today) "今天" else "明天",
+                dayLabel = if (booking.date == today) "Today" else "Tomorrow",
             )
         }
         container.backgroundSyncStore.saveReminderCheck(upcoming.size)
 
-        val message = if (upcoming.isEmpty()) "今明两天没有预约" else "已提醒 ${upcoming.size} 条预约"
+        val message = if (upcoming.isEmpty()) "No bookings today or tomorrow" else "Reminded ${upcoming.size} booking(s)"
         return Result.success(workDataOf(KEY_MESSAGE to message))
     }
 

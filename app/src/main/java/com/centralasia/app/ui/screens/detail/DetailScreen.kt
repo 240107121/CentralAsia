@@ -70,8 +70,8 @@ fun DetailScreen(
     var showService by remember { mutableStateOf(false) }
 
     if (item == null) {
-        Scaffold(containerColor = Color.White, topBar = { AppTopBar("详情", onBack = onBack) }) { padding ->
-            EmptyView(title = "该服务不存在或已下架", modifier = Modifier.padding(padding))
+        Scaffold(containerColor = Color.White, topBar = { AppTopBar("Details", onBack = onBack) }) { padding ->
+            EmptyView(title = "This service does not exist or is no longer available", modifier = Modifier.padding(padding))
         }
         return
     }
@@ -121,7 +121,7 @@ fun DetailScreen(
                             .size(40.dp)
                             .background(Color.White.copy(alpha = 0.92f), CircleShape),
                     ) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "返回", tint = BrandColors.Ink)
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back", tint = BrandColors.Ink)
                     }
                     FavoriteIconButton(isFavorite, viewModel::toggleFavorite, onImage = true)
                 }
@@ -141,7 +141,7 @@ fun DetailScreen(
                     CityLabel(item.city.zh)
                     Spacer(Modifier.width(Spacing.md))
                     Text(
-                        if (item.rating != null) "评分 ${item.rating} · ${item.reviewCount} 条评价" else "暂无评价",
+                        if (item.rating != null) "Rating ${item.rating} · ${item.reviewCount} reviews" else "No reviews yet",
                         style = MaterialTheme.typography.bodySmall,
                         color = BrandColors.TextTertiary,
                     )
@@ -154,11 +154,11 @@ fun DetailScreen(
                 item.specs.forEach { InfoRow(it.label, it.value) }
 
                 SectionDivider()
-                DetailSectionTitle("服务介绍")
+                DetailSectionTitle("About this service")
                 Text(item.description, style = MaterialTheme.typography.bodyLarge, color = BrandColors.TextSecondary)
 
                 SectionDivider()
-                DetailSectionTitle("服务亮点")
+                DetailSectionTitle("Highlights")
                 item.highlights.forEach { text ->
                     Row(Modifier.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Outlined.CheckCircle, null, tint = BrandColors.Red, modifier = Modifier.size(16.dp))
@@ -168,9 +168,9 @@ fun DetailScreen(
                 }
 
                 SectionDivider()
-                DetailSectionTitle("预约说明")
+                DetailSectionTitle("How booking works")
                 Text(
-                    "提交${item.category.bookingKind.label}后，平台客服将人工确认时间、价格与服务细节。确认前不会产生任何费用。",
+                    "After you submit a ${item.category.bookingKind.label.lowercase()}, our team will confirm the time, price and details. Nothing is charged before confirmation.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = BrandColors.TextSecondary,
                 )
@@ -182,10 +182,10 @@ fun DetailScreen(
 }
 
 private fun infoTitle(category: ServiceCategory) = when (category) {
-    ServiceCategory.TRANSLATION -> "翻译员信息"
-    ServiceCategory.FLEET -> "车辆信息"
-    ServiceCategory.PROPERTY -> "房屋信息"
-    ServiceCategory.LOCAL -> "服务信息"
+    ServiceCategory.TRANSLATION -> "Translator info"
+    ServiceCategory.FLEET -> "Vehicle info"
+    ServiceCategory.PROPERTY -> "Property info"
+    ServiceCategory.LOCAL -> "Service info"
 }
 
 @Composable
@@ -217,12 +217,12 @@ private fun DetailBottomBar(
                 .padding(horizontal = Spacing.page, vertical = Spacing.md),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            BottomAction(label = if (isFavorite) "已收藏" else "收藏") {
+            BottomAction(label = if (isFavorite) "Saved" else "Save") {
                 FavoriteIconButton(isFavorite, onToggleFavorite)
             }
-            BottomAction(label = "客服") {
+            BottomAction(label = "Support") {
                 IconButton(onClick = onCustomerService) {
-                    Icon(Icons.Outlined.SupportAgent, contentDescription = "联系客服", tint = BrandColors.Ink)
+                    Icon(Icons.Outlined.SupportAgent, contentDescription = "Customer Service", tint = BrandColors.Ink)
                 }
             }
             Spacer(Modifier.width(Spacing.md))

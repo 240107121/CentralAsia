@@ -111,7 +111,7 @@ fun HomeScreen(
             }
             item {
                 SearchEntry(
-                    placeholder = "搜索翻译、用车、房产或本地服务",
+                    placeholder = "Search translators, cars, properties or local services",
                     onClick = onOpenSearch,
                     modifier = Modifier.padding(horizontal = Spacing.page),
                 )
@@ -127,19 +127,19 @@ fun HomeScreen(
                 )
             }
             item {
-                CarouselSection("翻译服务推荐", "中文 · 俄语 · 哈萨克语", state.translators, { onOpenCategory(ServiceCategory.TRANSLATION) }, onOpenItem)
+                CarouselSection("Recommended Translators", "Chinese · Russian · Kazakh", state.translators, { onOpenCategory(ServiceCategory.TRANSLATION) }, onOpenItem)
             }
             item {
-                CarouselSection("品牌车队推荐", "机场接送与商务出行", state.vehicles, { onOpenCategory(ServiceCategory.FLEET) }, onOpenItem)
+                CarouselSection("Recommended Fleet", "Airport transfers & business travel", state.vehicles, { onOpenCategory(ServiceCategory.FLEET) }, onOpenItem)
             }
             item {
-                CarouselSection("精选房产", "公寓 · 租赁 · 商业地产", state.properties, { onOpenCategory(ServiceCategory.PROPERTY) }, onOpenItem)
+                CarouselSection("Featured Properties", "Apartments · Rentals · Commercial", state.properties, { onOpenCategory(ServiceCategory.PROPERTY) }, onOpenItem)
             }
             item { HotCities(selected = state.city, onSelect = viewModel::selectCity) }
             item { CountriesEntry(onOpenCountries, Modifier.padding(horizontal = Spacing.page)) }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-                    SectionHeader("本地服务", subtitle = "商务考察与生活咨询", actionText = "全部", onAction = { onOpenCategory(ServiceCategory.LOCAL) })
+                    SectionHeader("Local Services", subtitle = "Business trips & living advice", actionText = "All", onAction = { onOpenCategory(ServiceCategory.LOCAL) })
                     state.localServices.forEach { item ->
                         LocalServiceRow(item, onClick = { onOpenItem(item.id) })
                     }
@@ -179,7 +179,7 @@ private fun HomeHeader(city: City, onSelectCity: (City) -> Unit, onCustomerServi
                     DropdownMenuItem(
                         enabled = option.available,
                         text = {
-                            Text(if (option.available) option.zh else "${option.zh}（即将开通）")
+                            Text(if (option.available) option.zh else "${option.zh} (coming soon)")
                         },
                         onClick = {
                             onSelectCity(option)
@@ -190,7 +190,7 @@ private fun HomeHeader(city: City, onSelectCity: (City) -> Unit, onCustomerServi
             }
         }
         IconButton(onClick = onCustomerService) {
-            Icon(Icons.Outlined.SupportAgent, contentDescription = "联系客服", tint = BrandColors.Ink)
+            Icon(Icons.Outlined.SupportAgent, contentDescription = "Customer Service", tint = BrandColors.Ink)
         }
     }
 }
@@ -215,7 +215,7 @@ private fun HeroBanner(city: City) {
                 .align(Alignment.BottomStart)
                 .padding(Spacing.lg),
         ) {
-            Text("让中亚出行与商务服务更简单", style = MaterialTheme.typography.titleLarge, color = Color.White)
+            Text("Making travel and business in Central Asia simple", style = MaterialTheme.typography.titleLarge, color = Color.White)
             Spacer(Modifier.height(2.dp))
             Text("${city.zh} · ${city.country}", style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.85f))
         }
@@ -260,42 +260,42 @@ private fun TravelInfoCard(state: UiState<TravelInfo>, city: City, onRetry: () -
     AppCard(modifier.fillMaxWidth()) {
         Column(Modifier.padding(Spacing.lg)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("${city.zh}实时出行信息", style = MaterialTheme.typography.titleMedium, color = BrandColors.Ink, modifier = Modifier.weight(1f))
+                Text("Live Travel Info · ${city.zh}", style = MaterialTheme.typography.titleMedium, color = BrandColors.Ink, modifier = Modifier.weight(1f))
                 val cached = (state as? UiState.Success)?.data?.cachedAt != null
-                SmallTag(if (cached) "离线缓存" else "实时数据", highlighted = !cached)
+                SmallTag(if (cached) "Offline cache" else "Live data", highlighted = !cached)
             }
             Spacer(Modifier.height(Spacing.md))
             when (state) {
                 UiState.Loading -> Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(56.dp)) {
                     CircularProgressIndicator(color = BrandColors.Red, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(Spacing.md))
-                    Text("正在获取天气与汇率…", style = MaterialTheme.typography.bodyMedium, color = BrandColors.TextSecondary)
+                    Text("Loading weather and exchange rate…", style = MaterialTheme.typography.bodyMedium, color = BrandColors.TextSecondary)
                 }
                 is UiState.Error -> Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(56.dp)) {
                     Text(state.message, style = MaterialTheme.typography.bodyMedium, color = BrandColors.TextSecondary, modifier = Modifier.weight(1f))
-                    TextButton(onClick = onRetry) { Text("重试", color = BrandColors.Red) }
+                    TextButton(onClick = onRetry) { Text("Retry", color = BrandColors.Red) }
                 }
                 UiState.Empty -> Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(56.dp)) {
-                    Text("暂时没有可显示的数据", style = MaterialTheme.typography.bodyMedium, color = BrandColors.TextSecondary, modifier = Modifier.weight(1f))
-                    TextButton(onClick = onRetry) { Text("刷新", color = BrandColors.Red) }
+                    Text("No data to show right now", style = MaterialTheme.typography.bodyMedium, color = BrandColors.TextSecondary, modifier = Modifier.weight(1f))
+                    TextButton(onClick = onRetry) { Text("Refresh", color = BrandColors.Red) }
                 }
                 is UiState.Success -> {
                     TravelInfoContent(state.data)
                     state.data.cachedAt?.let { cachedAt ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                "网络不可用，显示后台同步于 ${Formatters.dateTime(cachedAt)} 的数据",
+                                "No network, showing data synced in the background at ${Formatters.dateTime(cachedAt)}",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = BrandColors.TextSecondary,
                                 modifier = Modifier.weight(1f),
                             )
-                            TextButton(onClick = onRetry) { Text("重试", color = BrandColors.Red) }
+                            TextButton(onClick = onRetry) { Text("Retry", color = BrandColors.Red) }
                         }
                     }
                 }
             }
             Spacer(Modifier.height(Spacing.sm))
-            Text("数据来源：Open-Meteo · ExchangeRate-API", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextTertiary)
+            Text("Source: Open-Meteo · ExchangeRate-API", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextTertiary)
         }
     }
 }
@@ -308,7 +308,7 @@ private fun TravelInfoContent(info: TravelInfo) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.Air, null, tint = BrandColors.TextTertiary, modifier = Modifier.size(14.dp))
                 Spacer(Modifier.width(4.dp))
-                Text("风速 ${info.windSpeed.roundToInt()} km/h", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextSecondary)
+                Text("Wind ${info.windSpeed.roundToInt()} km/h", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextSecondary)
             }
         }
         Box(
@@ -327,7 +327,7 @@ private fun TravelInfoContent(info: TravelInfo) {
                 style = MaterialTheme.typography.titleLarge,
                 color = BrandColors.Ink,
             )
-            Text("1 人民币 ≈ 坚戈 (KZT)", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextSecondary)
+            Text("KZT per 1 CNY", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextSecondary)
         }
     }
 }
@@ -341,7 +341,7 @@ private fun CarouselSection(
     onOpenItem: (String) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-        SectionHeader(title, subtitle = subtitle, actionText = "查看全部", onAction = onMore)
+        SectionHeader(title, subtitle = subtitle, actionText = "See all", onAction = onMore)
         LazyRow(
             contentPadding = PaddingValues(horizontal = Spacing.page, vertical = Spacing.xs),
             horizontalArrangement = Arrangement.spacedBy(Spacing.md),
@@ -356,7 +356,7 @@ private fun CarouselSection(
 @Composable
 private fun HotCities(selected: City, onSelect: (City) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-        SectionHeader("中亚热门城市", subtitle = "第一阶段服务哈萨克斯坦")
+        SectionHeader("Popular Cities in Central Asia", subtitle = "Phase 1 covers Kazakhstan")
         LazyRow(
             contentPadding = PaddingValues(horizontal = Spacing.page),
             horizontalArrangement = Arrangement.spacedBy(Spacing.md),
@@ -383,9 +383,9 @@ private fun HotCities(selected: City, onSelect: (City) -> Unit) {
                         Text(city.zh, style = MaterialTheme.typography.titleMedium, color = Color.White)
                         Text(
                             when {
-                                city == selected -> "当前城市"
-                                city.available -> "已开通"
-                                else -> "即将开通"
+                                city == selected -> "Current"
+                                city.available -> "Available"
+                                else -> "Coming soon"
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = Color.White.copy(alpha = 0.85f),
@@ -418,8 +418,8 @@ private fun CountriesEntry(onClick: () -> Unit, modifier: Modifier = Modifier) {
             ) { Icon(Icons.Outlined.Public, null, tint = BrandColors.Red) }
             Spacer(Modifier.width(Spacing.md))
             Column(Modifier.weight(1f)) {
-                Text("中亚五国概览", style = MaterialTheme.typography.titleMedium, color = BrandColors.Ink)
-                Text("首都、人口等国家信息 · 数据来自世界银行", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextSecondary)
+                Text("Central Asia at a Glance", style = MaterialTheme.typography.titleMedium, color = BrandColors.Ink)
+                Text("Capitals, population and more · World Bank data", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextSecondary)
             }
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = BrandColors.TextTertiary)
         }
@@ -461,11 +461,11 @@ private fun CustomerServiceCard(onClick: () -> Unit, modifier: Modifier = Modifi
     AppCard(modifier.fillMaxWidth()) {
         Row(Modifier.padding(Spacing.lg), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("需要帮助？", style = MaterialTheme.typography.titleMedium, color = BrandColors.Ink)
+                Text("Need help?", style = MaterialTheme.typography.titleMedium, color = BrandColors.Ink)
                 Spacer(Modifier.height(2.dp))
-                Text("提交您的需求，平台顾问人工跟进", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextSecondary)
+                Text("Tell us what you need and an advisor will follow up", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextSecondary)
             }
-            PrimaryButton(text = "联系客服", onClick = onClick)
+            PrimaryButton(text = "Customer Service", onClick = onClick)
         }
     }
 }

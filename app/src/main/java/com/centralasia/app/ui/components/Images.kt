@@ -89,7 +89,7 @@ fun ServiceItemImage(
         Box(modifier = modifier.background(BrandColors.SurfaceMuted), contentAlignment = Alignment.Center) {
             InitialsAvatar(text = item.avatarText ?: item.title.take(1), size = avatarSize)
             if (showPhotoHint) Text(
-                text = "照片待上传",
+                text = "Photo coming soon",
                 style = MaterialTheme.typography.labelMedium,
                 color = BrandColors.TextTertiary,
                 modifier = Modifier

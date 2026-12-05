@@ -11,14 +11,14 @@ object Formatters {
     private val number = NumberFormat.getIntegerInstance(Locale.CHINA)
 
     fun price(item: ServiceItem): String =
-        item.price?.let { "¥${number.format(it)}" } ?: "价格面议"
+        item.price?.let { "¥${number.format(it)}" } ?: "Price on request"
 
     fun priceUnit(item: ServiceItem): String =
         if (item.price != null && item.priceUnit.isNotEmpty()) " / ${item.priceUnit}" else ""
 
-    /** 20843754 → "2,084.4 万" */
+    /** 20843754 → "20.8 M" */
     fun population(value: Long): String =
-        String.format(Locale.CHINA, "%,.1f 万", value / 10_000.0)
+        String.format(Locale.US, "%,.1f M", value / 1_000_000.0)
 
     fun dateTime(millis: Long): String =
         SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.CHINA).format(Date(millis))

@@ -90,23 +90,23 @@ class TravelInfoRepository(
         private val CENTRAL_ASIA_ISO3 = listOf("KAZ", "UZB", "KGZ", "TJK", "TKM")
         private val ISO2_TO_ISO3 = mapOf("KZ" to "KAZ", "UZ" to "UZB", "KG" to "KGZ", "TJ" to "TJK", "TM" to "TKM")
         private val CHINESE_NAMES = mapOf(
-            "KZ" to "哈萨克斯坦",
-            "UZ" to "乌兹别克斯坦",
-            "KG" to "吉尔吉斯斯坦",
-            "TJ" to "塔吉克斯坦",
-            "TM" to "土库曼斯坦",
+            "KZ" to "Kazakhstan",
+            "UZ" to "Uzbekistan",
+            "KG" to "Kyrgyzstan",
+            "TJ" to "Tajikistan",
+            "TM" to "Turkmenistan",
         )
 
         /** WMO weather interpretation codes used by Open-Meteo. */
         fun weatherCodeToText(code: Int?): String = when (code) {
-            0 -> "晴"
-            1, 2 -> "少云"
-            3 -> "阴"
-            45, 48 -> "雾"
-            51, 53, 55, 56, 57 -> "毛毛雨"
-            61, 63, 65, 66, 67, 80, 81, 82 -> "雨"
-            71, 73, 75, 77, 85, 86 -> "雪"
-            95, 96, 99 -> "雷暴"
+            0 -> "Clear"
+            1, 2 -> "Partly cloudy"
+            3 -> "Overcast"
+            45, 48 -> "Fog"
+            51, 53, 55, 56, 57 -> "Drizzle"
+            61, 63, 65, 66, 67, 80, 81, 82 -> "Rain"
+            71, 73, 75, 77, 85, 86 -> "Snow"
+            95, 96, 99 -> "Thunderstorm"
             else -> "—"
         }
     }

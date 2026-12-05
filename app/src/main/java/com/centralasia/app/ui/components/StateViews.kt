@@ -28,7 +28,7 @@ import com.centralasia.app.ui.theme.Spacing
 
 /** Loading state – progress indicator. */
 @Composable
-fun LoadingView(modifier: Modifier = Modifier, text: String = "正在加载…") {
+fun LoadingView(modifier: Modifier = Modifier, text: String = "Loading…") {
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -46,10 +46,10 @@ fun LoadingView(modifier: Modifier = Modifier, text: String = "正在加载…")
 fun ErrorView(message: String, onRetry: () -> Unit, modifier: Modifier = Modifier) {
     MessageView(
         icon = Icons.Outlined.CloudOff,
-        title = "加载失败",
+        title = "Failed to load",
         message = message,
         modifier = modifier,
-        actionText = "重试",
+        actionText = "Retry",
         onAction = onRetry,
     )
 }

@@ -42,7 +42,7 @@ fun ServicesScreen(
     onOpenCategory: (ServiceCategory) -> Unit,
     onOpenCountries: () -> Unit,
 ) {
-    Scaffold(containerColor = Color.White, topBar = { AppTopBar("全部服务") }) { padding ->
+    Scaffold(containerColor = Color.White, topBar = { AppTopBar("All Services") }) { padding ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -59,8 +59,8 @@ fun ServicesScreen(
                         Icon(Icons.Outlined.Public, null, tint = BrandColors.Red)
                         Spacer(Modifier.width(Spacing.md))
                         Column(Modifier.weight(1f)) {
-                            Text("中亚五国概览", style = MaterialTheme.typography.titleMedium, color = BrandColors.Ink)
-                            Text("出发前了解目的地国家", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextSecondary)
+                            Text("Central Asia at a Glance", style = MaterialTheme.typography.titleMedium, color = BrandColors.Ink)
+                            Text("Learn about your destination before you go", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextSecondary)
                         }
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = BrandColors.TextTertiary)
                     }

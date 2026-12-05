@@ -30,7 +30,7 @@ class SearchViewModel(private val serviceRepository: ServiceRepository) : ViewMo
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SearchUiState())
 
-    val suggestions = listOf("机场接送", "商务谈判", "展会翻译", "公寓", "阿斯塔纳", "商务考察")
+    val suggestions = listOf("Airport transfer", "Business negotiation", "Exhibition", "Apartment", "Astana", "Business trip")
 
     fun onQueryChange(value: String) { query.value = value }
 

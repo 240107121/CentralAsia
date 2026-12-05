@@ -20,10 +20,10 @@ fun CustomerServiceDialog(onDismiss: () -> Unit, onSubmitConsultation: () -> Uni
         onDismissRequest = onDismiss,
         containerColor = Color.White,
         icon = { Icon(Icons.Outlined.SupportAgent, null, tint = BrandColors.Red) },
-        title = { Text("联系客服") },
+        title = { Text("Customer Service") },
         text = {
             Text(
-                "在线客服与客服电话将在正式上线后开通。\n现在您可以提交一份咨询，平台客服会人工跟进并与您确认。",
+                "Live chat and phone support will be available after launch.\nFor now you can send an inquiry and our team will follow up with you.",
                 color = BrandColors.TextSecondary,
             )
         },
@@ -31,10 +31,10 @@ fun CustomerServiceDialog(onDismiss: () -> Unit, onSubmitConsultation: () -> Uni
             TextButton(onClick = {
                 onDismiss()
                 onSubmitConsultation()
-            }) { Text("提交咨询", color = BrandColors.Red) }
+            }) { Text("Send an Inquiry", color = BrandColors.Red) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("取消", color = BrandColors.TextSecondary) }
+            TextButton(onClick = onDismiss) { Text("Cancel", color = BrandColors.TextSecondary) }
         },
     )
 }

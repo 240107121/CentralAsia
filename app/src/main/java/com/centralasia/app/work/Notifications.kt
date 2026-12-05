@@ -25,9 +25,9 @@ object Notifications {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val channel = NotificationChannel(
             CHANNEL_REMINDERS,
-            "预约提醒",
+            "Booking Reminders",
             NotificationManager.IMPORTANCE_DEFAULT,
-        ).apply { description = "服务日期前一天和当天提醒您的预约与咨询" }
+        ).apply { description = "Reminds you of bookings and inquiries the day before and on the day of service" }
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
@@ -41,9 +41,9 @@ object Notifications {
     fun showBookingReminder(context: Context, booking: BookingEntity, dayLabel: String) {
         if (!canPost(context)) return
 
-        val kind = BookingKind.entries.firstOrNull { it.name == booking.kind }?.label ?: "预约"
+        val kind = BookingKind.entries.firstOrNull { it.name == booking.kind }?.label ?: "Booking"
         val title = "$dayLabel ${booking.time} · ${booking.itemTitle ?: booking.serviceType}"
-        val text = "您的$kind 在 ${booking.location.ifBlank { "待确认地点" }}，请提前做好准备。"
+        val text = "Your ${kind.lowercase()} is at ${booking.location.ifBlank { "a location to be confirmed" }}. Please be ready in time."
 
         val openApp = PendingIntent.getActivity(
             context,

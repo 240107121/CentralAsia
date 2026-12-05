@@ -30,11 +30,11 @@ data class TaskStatus(
 )
 
 data class BackgroundTasksUiState(
-    val periodicSync: TaskStatus = TaskStatus("未安排"),
+    val periodicSync: TaskStatus = TaskStatus("Not scheduled"),
     val manualSync: TaskStatus? = null,
     val lastSync: TravelInfoSnapshot? = null,
     val remindersEnabled: Boolean = true,
-    val periodicReminder: TaskStatus = TaskStatus("未安排"),
+    val periodicReminder: TaskStatus = TaskStatus("Not scheduled"),
     val manualReminder: TaskStatus? = null,
     val lastReminderCheck: ReminderCheck? = null,
 )
@@ -103,17 +103,17 @@ class BackgroundTasksViewModel(
 }
 
 private fun WorkInfo?.toStatus(messageKey: String): TaskStatus {
-    if (this == null) return TaskStatus("未安排")
+    if (this == null) return TaskStatus("Not scheduled")
     val message = outputData.getString(messageKey)
     return when (state) {
         WorkInfo.State.ENQUEUED -> TaskStatus(
-            label = if (runAttemptCount > 0) "等待重试（第 $runAttemptCount 次失败）" else "已排队，等待条件满足",
+            label = if (runAttemptCount > 0) "Waiting to retry (failed $runAttemptCount times)" else "Queued, waiting for constraints",
             nextRunAt = nextScheduleTimeMillis.takeIf { it != Long.MAX_VALUE },
         )
-        WorkInfo.State.RUNNING -> TaskStatus("正在运行…", running = true)
-        WorkInfo.State.SUCCEEDED -> TaskStatus("已完成", message = message)
-        WorkInfo.State.FAILED -> TaskStatus("失败", message = message)
-        WorkInfo.State.BLOCKED -> TaskStatus("等待前置任务")
-        WorkInfo.State.CANCELLED -> TaskStatus("已关闭")
+        WorkInfo.State.RUNNING -> TaskStatus("Running…", running = true)
+        WorkInfo.State.SUCCEEDED -> TaskStatus("Completed", message = message)
+        WorkInfo.State.FAILED -> TaskStatus("Failed", message = message)
+        WorkInfo.State.BLOCKED -> TaskStatus("Waiting for prerequisite")
+        WorkInfo.State.CANCELLED -> TaskStatus("Turned off")
     }
 }

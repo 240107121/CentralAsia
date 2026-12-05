@@ -61,12 +61,12 @@ fun SearchScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "返回", tint = BrandColors.Ink)
+                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back", tint = BrandColors.Ink)
                 }
                 AppSearchField(
                     value = state.query,
                     onValueChange = viewModel::onQueryChange,
-                    placeholder = "搜索翻译、用车、房产或本地服务",
+                    placeholder = "Search translators, cars, properties or local services",
                     focusRequester = focusRequester,
                     onSearch = { keyboard?.hide() },
                 )
@@ -83,7 +83,7 @@ fun SearchScreen(
             when {
                 state.query.isBlank() -> item {
                     Column(Modifier.padding(horizontal = Spacing.page)) {
-                        Text("热门搜索", style = MaterialTheme.typography.titleMedium, color = BrandColors.Ink)
+                        Text("Popular searches", style = MaterialTheme.typography.titleMedium, color = BrandColors.Ink)
                         FlowRow(
                             Modifier.padding(top = Spacing.md),
                             horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
@@ -97,15 +97,15 @@ fun SearchScreen(
                 }
                 state.results.isEmpty() -> item {
                     EmptyView(
-                        title = "没有找到“${state.query}”相关的服务",
-                        message = "换个关键词试试，或联系客服告诉我们您的需求",
+                        title = "No services found for “${state.query}”",
+                        message = "Try another keyword, or tell our customer service what you need",
                         icon = Icons.Outlined.SearchOff,
                     )
                 }
                 else -> {
                     item {
                         Text(
-                            "找到 ${state.results.size} 项结果",
+                            "${state.results.size} results",
                             style = MaterialTheme.typography.bodySmall,
                             color = BrandColors.TextTertiary,
                             modifier = Modifier.padding(horizontal = Spacing.page),

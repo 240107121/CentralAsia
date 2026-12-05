@@ -32,14 +32,14 @@ fun FavoritesScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
-    Scaffold(containerColor = Color.White, topBar = { AppTopBar("我的收藏") }) { padding ->
+    Scaffold(containerColor = Color.White, topBar = { AppTopBar("My Favorites") }) { padding ->
         when {
             state.loading -> LoadingView(Modifier.padding(padding))
             state.totalCount == 0 -> EmptyView(
-                title = "还没有收藏",
-                message = "在服务详情页点击 ♡ 即可收藏，方便下次快速找到",
+                title = "No favorites yet",
+                message = "Tap ♡ on a service page to save it here for quick access",
                 icon = Icons.Outlined.FavoriteBorder,
-                actionText = "去看看服务",
+                actionText = "Browse services",
                 onAction = onBrowse,
                 modifier = Modifier.padding(padding),
             )
@@ -59,7 +59,7 @@ fun FavoritesScreen(
                     )
                 }
                 if (state.items.isEmpty()) {
-                    item { EmptyView(title = "该分类下暂无收藏") }
+                    item { EmptyView(title = "No favorites in this category") }
                 }
                 items(state.items, key = { it.id }) { item ->
                     ServiceListCard(

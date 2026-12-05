@@ -43,7 +43,7 @@ class ServiceRepository(private val favoriteDao: FavoriteDao) {
         }
         return when (sortOrder) {
             SortOrder.RECOMMENDED -> filtered
-            // Items without a price ("面议") always go last.
+            // Items without a price ("price on request") always go last.
             SortOrder.PRICE_ASC -> filtered.sortedWith(compareBy(nullsLast<Int>()) { it.price })
             SortOrder.PRICE_DESC -> filtered.sortedWith(compareByDescending<ServiceItem> { it.price != null }.thenByDescending { it.price })
         }

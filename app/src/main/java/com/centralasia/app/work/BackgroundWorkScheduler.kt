@@ -38,7 +38,7 @@ class BackgroundWorkScheduler(context: Context) {
         workManager.enqueueUniquePeriodicWork(SYNC_PERIODIC, ExistingPeriodicWorkPolicy.KEEP, request)
     }
 
-    /** One-off sync started from the Background tasks screen ("立即同步"). */
+    /** One-off sync started from the Background tasks screen ("Sync now"). */
     fun syncNow() {
         val request = OneTimeWorkRequestBuilder<TravelInfoSyncWorker>()
             .setConstraints(networkConnected)
@@ -59,7 +59,7 @@ class BackgroundWorkScheduler(context: Context) {
         workManager.cancelUniqueWork(REMINDER_PERIODIC)
     }
 
-    /** One-off reminder check ("立即检查"), handy for the demo. */
+    /** One-off reminder check ("Check now"), handy for the demo. */
     fun checkRemindersNow() {
         workManager.enqueueUniqueWork(
             REMINDER_NOW,

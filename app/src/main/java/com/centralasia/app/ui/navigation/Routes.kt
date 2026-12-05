@@ -51,7 +51,7 @@ object Routes {
 }
 
 enum class InfoDoc(val title: String) {
-    AGREEMENT("用户协议"),
-    PRIVACY("隐私政策"),
-    ABOUT("关于我们"),
+    AGREEMENT("Terms of Service"),
+    PRIVACY("Privacy Policy"),
+    ABOUT("About Us"),
 }

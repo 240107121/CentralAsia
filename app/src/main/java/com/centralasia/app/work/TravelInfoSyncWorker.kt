@@ -32,10 +32,10 @@ class TravelInfoSyncWorker(
 
         return try {
             val info = container.travelInfoRepository.getTravelInfo(city)
-                ?: return Result.success(workDataOf(KEY_MESSAGE to "${city.zh}暂无天气数据"))
+                ?: return Result.success(workDataOf(KEY_MESSAGE to "No weather data for ${city.zh}"))
             container.backgroundSyncStore.saveTravelInfo(info, SyncSource.BACKGROUND)
             Log.i(TAG, "Synced ${city.en}: ${info.temperature}°C, 1 CNY = ${info.cnyToKzt} KZT")
-            Result.success(workDataOf(KEY_MESSAGE to "已同步${city.zh}的天气与汇率"))
+            Result.success(workDataOf(KEY_MESSAGE to "Synced weather and exchange rate for ${city.zh}"))
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -44,7 +44,7 @@ class TravelInfoSyncWorker(
             if (runAttemptCount < MAX_RETRIES) {
                 Result.retry()
             } else {
-                Result.failure(workDataOf(KEY_MESSAGE to "同步失败：${e.message ?: "网络错误"}"))
+                Result.failure(workDataOf(KEY_MESSAGE to "Sync failed: ${e.message ?: "network error"}"))
             }
         }
     }

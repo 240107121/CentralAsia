@@ -74,9 +74,9 @@ fun BookingScreen(
     var showDatePicker by remember { mutableStateOf(false) }
 
     val title = when {
-        state.isEdit -> "修改${state.kind.label}"
-        state.kind == BookingKind.BOOKING -> "预约服务"
-        else -> "提交咨询"
+        state.isEdit -> "Edit ${state.kind.label}"
+        state.kind == BookingKind.BOOKING -> "Book a Service"
+        else -> "Send an Inquiry"
     }
 
     Scaffold(
@@ -92,7 +92,7 @@ fun BookingScreen(
                             .padding(horizontal = Spacing.page, vertical = Spacing.md),
                     ) {
                         PrimaryButton(
-                            text = if (state.isEdit) "保存修改" else "提交${state.kind.label}",
+                            text = if (state.isEdit) "Save changes" else "Submit ${state.kind.label}",
                             onClick = viewModel::submit,
                             loading = state.submitting,
                             modifier = Modifier.fillMaxWidth(),
@@ -117,16 +117,16 @@ fun BookingScreen(
             state.item?.let { SelectedItemCard(it) }
 
             SelectField(
-                label = "服务类型",
+                label = "Service type",
                 value = state.serviceType,
-                placeholder = "请选择${state.category.title}类型",
+                placeholder = "Choose a ${state.category.title} type",
                 options = state.category.subCategories,
                 onSelect = viewModel::onServiceType,
                 error = state.errors[BookingField.SERVICE_TYPE],
             )
 
             Column {
-                FieldLabel("服务城市")
+                FieldLabel("City")
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                     City.serviceCities.forEach { city ->
                         AppChip(city.zh, state.city == city, { viewModel.onCity(city) })
@@ -136,17 +136,17 @@ fun BookingScreen(
 
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
                 SelectField(
-                    label = "服务日期",
+                    label = "Service date",
                     value = state.date,
-                    placeholder = "选择日期",
+                    placeholder = "Choose a date",
                     onClick = { showDatePicker = true },
                     error = state.errors[BookingField.DATE],
                     modifier = Modifier.weight(1f),
                 )
                 SelectField(
-                    label = "服务时间",
+                    label = "Date & time",
                     value = state.time,
-                    placeholder = "选择时间",
+                    placeholder = "Choose a time",
                     options = viewModel.timeOptions,
                     onSelect = viewModel::onTime,
                     error = state.errors[BookingField.TIME],
@@ -155,37 +155,37 @@ fun BookingScreen(
             }
 
             FormTextField(
-                label = "服务地点",
+                label = "Location",
                 value = state.location,
                 onValueChange = viewModel::onLocation,
-                placeholder = "如：阿拉木图国际机场 / 酒店名称",
+                placeholder = "e.g. Almaty International Airport / hotel name",
                 error = state.errors[BookingField.LOCATION],
             )
             FormTextField(
-                label = "具体需求（选填）",
+                label = "Requirements (optional)",
                 value = state.requirement,
                 onValueChange = viewModel::onRequirement,
-                placeholder = "人数、行李、语言、行程或其他要求",
+                placeholder = "Number of people, luggage, language, itinerary or other needs",
                 singleLine = false,
                 minLines = 3,
             )
             FormTextField(
-                label = "联系人",
+                label = "Contact name",
                 value = state.contactName,
                 onValueChange = viewModel::onContactName,
-                placeholder = "您的称呼",
+                placeholder = "Your name",
                 error = state.errors[BookingField.CONTACT_NAME],
             )
             FormTextField(
-                label = "联系方式",
+                label = "Contact",
                 value = state.contactPhone,
                 onValueChange = viewModel::onContactPhone,
-                placeholder = "手机号或微信号",
+                placeholder = "Phone number or WeChat ID",
                 keyboardType = KeyboardType.Phone,
                 error = state.errors[BookingField.CONTACT_PHONE],
             )
             Text(
-                "提交后将生成${state.kind.label}记录，平台客服会人工确认，确认前不会产生费用。",
+                "Submitting creates a ${state.kind.label.lowercase()} record. Our team will confirm it manually; nothing is charged before confirmation.",
                 style = MaterialTheme.typography.bodySmall,
                 color = BrandColors.TextTertiary,
             )
@@ -206,10 +206,10 @@ fun BookingScreen(
                 TextButton(onClick = {
                     dateState.selectedDateMillis?.let { viewModel.onDate(Formatters.utcDate(it)) }
                     showDatePicker = false
-                }) { Text("确定", color = BrandColors.Red) }
+                }) { Text("OK", color = BrandColors.Red) }
             },
             dismissButton = {
-                TextButton(onClick = { showDatePicker = false }) { Text("取消", color = BrandColors.TextSecondary) }
+                TextButton(onClick = { showDatePicker = false }) { Text("Cancel", color = BrandColors.TextSecondary) }
             },
             colors = DatePickerDefaults.colors(containerColor = Color.White),
         ) {
@@ -231,18 +231,18 @@ fun BookingScreen(
             onDismissRequest = onBack,
             containerColor = Color.White,
             icon = { Icon(Icons.Outlined.CheckCircle, null, tint = BrandColors.Success) },
-            title = { Text(if (state.isEdit) "修改已保存" else "提交成功") },
+            title = { Text(if (state.isEdit) "Changes saved" else "Submitted") },
             text = {
                 Text(
-                    "${state.kind.label}编号 #$id\n平台客服会尽快与您联系，确认服务时间与细节。",
+                    "${state.kind.label} #$id\nOur team will contact you soon to confirm the time and details.",
                     color = BrandColors.TextSecondary,
                 )
             },
             confirmButton = {
-                TextButton(onClick = { onViewRecords(state.kind) }) { Text("查看我的${state.kind.label}", color = BrandColors.Red) }
+                TextButton(onClick = { onViewRecords(state.kind) }) { Text("View my ${state.kind.label.lowercase()}s", color = BrandColors.Red) }
             },
             dismissButton = {
-                TextButton(onClick = onBack) { Text("完成", color = BrandColors.TextSecondary) }
+                TextButton(onClick = onBack) { Text("Done", color = BrandColors.TextSecondary) }
             },
         )
     }

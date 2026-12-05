@@ -16,7 +16,7 @@ sealed interface UiState<out T> {
 
 /** Turns an exception into a short, user-facing Chinese message. */
 fun Throwable.toUserMessage(): String = when (this) {
-    is IOException -> "网络连接失败，请检查网络后重试"
-    is HttpException -> "服务暂时不可用（错误码 ${code()}），请稍后重试"
-    else -> "数据加载失败，请稍后重试"
+    is IOException -> "Network error, please check your connection and try again"
+    is HttpException -> "Service temporarily unavailable (error ${code()}), please try again later"
+    else -> "Failed to load data, please try again later"
 }

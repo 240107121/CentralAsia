@@ -57,14 +57,14 @@ fun RecordsScreen(
     var pendingDelete by remember { mutableStateOf<BookingEntity?>(null) }
     val label = viewModel.kind.label
 
-    Scaffold(containerColor = Color.White, topBar = { AppTopBar("我的$label", onBack = onBack) }) { padding ->
+    Scaffold(containerColor = Color.White, topBar = { AppTopBar("My ${label}s", onBack = onBack) }) { padding ->
         when {
             state.loading -> LoadingView(Modifier.padding(padding))
             state.records.isEmpty() -> EmptyView(
-                title = "暂无${label}记录",
-                message = "提交的${label}会保存在这里，关闭应用后依然可以查看",
+                title = "No ${label.lowercase()} records yet",
+                message = "Your submitted ${label.lowercase()}s are saved here, even after you close the app",
                 icon = Icons.Outlined.CalendarMonth,
-                actionText = "浏览服务",
+                actionText = "Browse services",
                 onAction = onBrowse,
                 modifier = Modifier.padding(padding),
             )
@@ -91,16 +91,16 @@ fun RecordsScreen(
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
             containerColor = Color.White,
-            title = { Text("删除记录") },
-            text = { Text("确定删除${label}记录 #${record.id} 吗？删除后无法恢复。", color = BrandColors.TextSecondary) },
+            title = { Text("Delete record") },
+            text = { Text("Delete ${label.lowercase()} record #${record.id}? This cannot be undone.", color = BrandColors.TextSecondary) },
             confirmButton = {
                 TextButton(onClick = {
                     viewModel.delete(record.id)
                     pendingDelete = null
-                }) { Text("删除", color = BrandColors.Red) }
+                }) { Text("Delete", color = BrandColors.Red) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) { Text("取消", color = BrandColors.TextSecondary) }
+                TextButton(onClick = { pendingDelete = null }) { Text("Cancel", color = BrandColors.TextSecondary) }
             },
         )
     }
@@ -120,25 +120,25 @@ private fun RecordCard(record: BookingEntity, onEdit: () -> Unit, onCancel: () -
                 Text(it, style = MaterialTheme.typography.bodySmall, color = BrandColors.TextSecondary)
             }
             Spacer(Modifier.height(Spacing.sm))
-            InfoRow("服务城市", City.fromKey(record.city)?.zh ?: record.city)
-            InfoRow("服务时间", "${record.date}  ${record.time}")
-            InfoRow("服务地点", record.location)
-            if (record.requirement.isNotBlank()) InfoRow("具体需求", record.requirement)
-            InfoRow("联系方式", "${record.contactName} · ${record.contactPhone}")
+            InfoRow("City", City.fromKey(record.city)?.zh ?: record.city)
+            InfoRow("Date & time", "${record.date}  ${record.time}")
+            InfoRow("Location", record.location)
+            if (record.requirement.isNotBlank()) InfoRow("Requirements", record.requirement)
+            InfoRow("Contact", "${record.contactName} · ${record.contactPhone}")
             Spacer(Modifier.height(Spacing.sm))
             HorizontalDividerLine()
             Row(Modifier.fillMaxWidth().padding(top = Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "编号 #${record.id} · ${Formatters.dateTime(record.createdAt)}",
+                    "No. #${record.id} · ${Formatters.dateTime(record.createdAt)}",
                     style = MaterialTheme.typography.bodySmall,
                     color = BrandColors.TextTertiary,
                     modifier = Modifier.weight(1f),
                 )
                 if (status == BookingStatus.PENDING) {
-                    TextButton(onClick = onEdit) { Text("修改", color = BrandColors.Ink) }
-                    TextButton(onClick = onCancel) { Text("取消", color = BrandColors.TextSecondary) }
+                    TextButton(onClick = onEdit) { Text("Edit", color = BrandColors.Ink) }
+                    TextButton(onClick = onCancel) { Text("Cancel", color = BrandColors.TextSecondary) }
                 }
-                TextButton(onClick = onDelete) { Text("删除", color = BrandColors.Red) }
+                TextButton(onClick = onDelete) { Text("Delete", color = BrandColors.Red) }
             }
         }
     }

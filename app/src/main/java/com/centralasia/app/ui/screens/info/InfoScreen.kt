@@ -44,7 +44,7 @@ fun InfoScreen(doc: InfoDoc, onBack: () -> Unit) {
                 Spacer(Modifier.height(Spacing.xs))
             }
             if (doc != InfoDoc.ABOUT) {
-                DemoDataNotice(Modifier.fillMaxWidth(), text = "本页为原型占位文本，正式版本以法务审核后的文本为准。")
+                DemoDataNotice(Modifier.fillMaxWidth(), text = "This page is placeholder text for the prototype. The final version will be reviewed by legal.")
             }
         }
     }
@@ -52,21 +52,21 @@ fun InfoScreen(doc: InfoDoc, onBack: () -> Unit) {
 
 private fun sectionsFor(doc: InfoDoc): List<Pair<String, String>> = when (doc) {
     InfoDoc.ABOUT -> listOf(
-        "品牌定位" to "中亚易行（CENTRAL ASIA）是连接中国用户与中亚本地优质服务资源的数字化平台，让语言沟通、商务出行、本地生活及资源对接变得更加简单。",
-        "核心服务" to "专业翻译 · 品牌车队 · 精选房产 · 本地服务",
-        "服务范围" to "第一阶段重点服务哈萨克斯坦阿拉木图与阿斯塔纳，后续逐步拓展至中亚其他城市。",
-        "品牌理念" to "专业、可信赖、高效率、国际化。",
+        "Brand" to "Central Asia connects Chinese travellers with trusted local services in Central Asia, making communication, business travel, daily life and local connections simpler.",
+        "Core services" to "Translation · Fleet · Properties · Local Services",
+        "Coverage" to "Phase 1 focuses on Almaty and Astana in Kazakhstan, expanding to other Central Asian cities later.",
+        "Values" to "Professional, trustworthy, efficient, international.",
     )
     InfoDoc.AGREEMENT -> listOf(
-        "1. 服务说明" to "平台提供服务信息展示与预约咨询对接。用户提交的预约与咨询需经平台客服人工确认后方可生效。",
-        "2. 用户责任" to "用户应提供真实、准确的联系信息，并合理使用平台服务。",
-        "3. 费用说明" to "页面展示的价格仅供参考，最终价格以客服确认为准。确认前不会产生任何费用。",
-        "4. 协议变更" to "平台可根据业务发展更新本协议，更新后将在应用内公示。",
+        "1. Services" to "The platform shows service information and handles booking and inquiry requests. Requests become valid only after our team confirms them manually.",
+        "2. User responsibilities" to "Users should provide real and accurate contact details and use the platform reasonably.",
+        "3. Pricing" to "Prices shown are for reference only; the final price is confirmed by our team. Nothing is charged before confirmation.",
+        "4. Changes" to "We may update these terms as the service grows; updates will be announced in the app.",
     )
     InfoDoc.PRIVACY -> listOf(
-        "我们收集的信息" to "您在登录和预约时主动填写的昵称、联系方式、服务需求等信息。",
-        "信息存储" to "当前版本中，上述信息仅保存在您的设备本地（Room 数据库与 DataStore），不会上传到服务器。",
-        "网络请求" to "应用会向公开接口（Open-Meteo、ExchangeRate-API、World Bank）请求天气、汇率与国家数据，这些请求不包含您的个人信息。",
-        "您的权利" to "您可以随时在“我的预约 / 我的咨询”中修改或删除记录，或退出登录。",
+        "Information we collect" to "The nickname, contact details and service needs you enter when logging in or booking.",
+        "Storage" to "In this version, this information is stored only on your device (Room database and DataStore) and is never uploaded to a server.",
+        "Network requests" to "The app requests weather, exchange-rate and country data from public APIs (Open-Meteo, ExchangeRate-API, World Bank). These requests contain no personal information.",
+        "Your rights" to "You can edit or delete your records in “My Bookings / My Inquiries” at any time, or log out.",
     )
 }

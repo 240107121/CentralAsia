@@ -81,7 +81,7 @@ fun BackgroundTasksScreen(
 
     Scaffold(
         containerColor = Color.White,
-        topBar = { AppTopBar("后台任务", onBack = onBack) },
+        topBar = { AppTopBar("Background Tasks", onBack = onBack) },
     ) { padding ->
         Column(
             Modifier
@@ -92,7 +92,7 @@ fun BackgroundTasksScreen(
             verticalArrangement = Arrangement.spacedBy(Spacing.lg),
         ) {
             Text(
-                "以下任务由 WorkManager 管理：关闭 App 或重启手机后仍会按计划运行，并在满足条件（如有网络）时才执行。",
+                "These tasks are managed by WorkManager: they keep running on schedule after the app is closed or the phone restarts, and only run when their conditions (such as network) are met.",
                 style = MaterialTheme.typography.bodySmall,
                 color = BrandColors.TextSecondary,
             )
@@ -100,26 +100,26 @@ fun BackgroundTasksScreen(
             // Task 1: periodic weather + exchange-rate sync
             TaskCard(
                 icon = Icons.Outlined.CloudSync,
-                title = "天气与汇率同步",
-                tag = "每 6 小时 · 需联网",
-                description = "后台下载当前城市的天气和人民币兑坚戈汇率并保存到本地；没有网络时首页会显示这份缓存。",
+                title = "Weather & Exchange Rate Sync",
+                tag = "Every 6 hours · Network required",
+                description = "Downloads the weather and CNY→KZT exchange rate for your city in the background and saves them on the device. When you are offline, the Home screen shows this cached data.",
             ) {
-                InfoRow("定时任务", state.periodicSync.label)
-                state.periodicSync.nextRunAt?.let { InfoRow("下次运行", Formatters.dateTime(it)) }
+                InfoRow("Periodic task", state.periodicSync.label)
+                state.periodicSync.nextRunAt?.let { InfoRow("Next run", Formatters.dateTime(it)) }
                 val last = state.lastSync
                 InfoRow(
-                    "上次同步",
-                    last?.let { "${Formatters.dateTime(it.syncedAt)}（${it.source.label}）" } ?: "尚未同步",
+                    "Last sync",
+                    last?.let { "${Formatters.dateTime(it.syncedAt)}（${it.source.label}）" } ?: "Not synced yet",
                 )
                 if (last != null) {
                     val rate = last.info.cnyToKzt?.let { String.format(Locale.US, "%.2f", it) } ?: "—"
                     InfoRow(
-                        "缓存内容",
+                        "Cached data",
                         "${last.info.city.zh} ${last.info.temperature.roundToInt()}°C ${last.info.weatherText} · 1 CNY ≈ $rate KZT",
                     )
                 }
                 ManualRunRow(
-                    buttonText = "立即同步",
+                    buttonText = "Sync now",
                     status = state.manualSync?.let { it.message ?: it.label },
                     running = state.manualSync?.running == true,
                     onClick = viewModel::syncNow,
@@ -129,9 +129,9 @@ fun BackgroundTasksScreen(
             // Task 2: daily booking reminders
             TaskCard(
                 icon = Icons.Outlined.NotificationsActive,
-                title = "预约提醒",
-                tag = "每天 9:00",
-                description = "读取本地预约记录，服务日期为今天或明天、且未取消的预约会发送通知提醒。",
+                title = "Booking Reminders",
+                tag = "Daily at 9:00",
+                description = "Reads your saved bookings and sends a notification for every active booking scheduled for today or tomorrow.",
                 trailing = {
                     Switch(
                         checked = state.remindersEnabled,
@@ -146,31 +146,31 @@ fun BackgroundTasksScreen(
                     )
                 },
             ) {
-                InfoRow("定时任务", if (state.remindersEnabled) state.periodicReminder.label else "已关闭")
+                InfoRow("Periodic task", if (state.remindersEnabled) state.periodicReminder.label else "Turned off")
                 if (state.remindersEnabled) {
-                    state.periodicReminder.nextRunAt?.let { InfoRow("下次运行", Formatters.dateTime(it)) }
+                    state.periodicReminder.nextRunAt?.let { InfoRow("Next run", Formatters.dateTime(it)) }
                 }
                 InfoRow(
-                    "上次检查",
+                    "Last check",
                     state.lastReminderCheck?.let {
-                        "${Formatters.dateTime(it.checkedAt)} · 找到 ${it.upcomingCount} 条"
-                    } ?: "尚未检查",
+                        "${Formatters.dateTime(it.checkedAt)} · ${it.upcomingCount} found"
+                    } ?: "Not checked yet",
                 )
                 if (!canNotify) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            "通知权限未开启，提醒无法显示",
+                            "Notifications are off, reminders can't be shown",
                             style = MaterialTheme.typography.bodySmall,
                             color = BrandColors.Red,
                             modifier = Modifier.weight(1f),
                         )
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                            TextButton(onClick = requestPermission) { Text("开启", color = BrandColors.Red) }
+                            TextButton(onClick = requestPermission) { Text("Enable", color = BrandColors.Red) }
                         }
                     }
                 }
                 ManualRunRow(
-                    buttonText = "立即检查",
+                    buttonText = "Check now",
                     status = state.manualReminder?.let { it.message ?: it.label },
                     running = state.manualReminder?.running == true,
                     onClick = viewModel::checkRemindersNow,

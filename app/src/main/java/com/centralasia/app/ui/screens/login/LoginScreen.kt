@@ -65,7 +65,7 @@ fun LoginScreen(
             .imePadding(),
     ) {
         IconButton(onClick = onClose, modifier = Modifier.padding(Spacing.sm)) {
-            Icon(Icons.Outlined.Close, contentDescription = "关闭", tint = BrandColors.Ink)
+            Icon(Icons.Outlined.Close, contentDescription = "Close", tint = BrandColors.Ink)
         }
         Column(
             Modifier
@@ -84,18 +84,18 @@ fun LoginScreen(
                 Icon(Icons.Outlined.Person, null, tint = BrandColors.TextTertiary, modifier = Modifier.size(44.dp))
             }
             Spacer(Modifier.height(Spacing.lg))
-            Text("欢迎来到中亚易行", style = MaterialTheme.typography.titleLarge, color = BrandColors.Ink)
+            Text("Welcome to Central Asia", style = MaterialTheme.typography.titleLarge, color = BrandColors.Ink)
             Spacer(Modifier.height(Spacing.xs))
-            Text("让中亚出行与商务服务更简单", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextTertiary)
+            Text("Making travel and business in Central Asia simple", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextTertiary)
             Spacer(Modifier.height(Spacing.xxl))
             FormTextField(
-                label = "昵称",
+                label = "Nickname",
                 value = state.nickname,
                 onValueChange = viewModel::onNicknameChange,
-                placeholder = "请输入昵称（最多 ${LoginViewModel.MAX_LENGTH} 字）",
+                placeholder = "Enter a nickname (max ${LoginViewModel.MAX_LENGTH} characters)",
             )
             Spacer(Modifier.height(Spacing.lg))
-            FullWidthPrimaryButton(text = "登录", onClick = viewModel::login)
+            FullWidthPrimaryButton(text = "Log in", onClick = viewModel::login)
             Box(Modifier.height(28.dp), contentAlignment = Alignment.Center) {
                 state.error?.let {
                     Text(it, style = MaterialTheme.typography.bodySmall, color = BrandColors.Error, textAlign = TextAlign.Center)
@@ -115,16 +115,16 @@ fun LoginScreen(
                 onCheckedChange = viewModel::onAgreeChange,
                 colors = CheckboxDefaults.colors(checkedColor = BrandColors.Red),
             )
-            Text("我已阅读并同意", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextSecondary)
+            Text("I have read and agree to the ", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextSecondary)
             Text(
-                "《用户协议》",
+                "Terms of Service",
                 style = MaterialTheme.typography.bodySmall,
                 color = BrandColors.Red,
                 modifier = Modifier.clickable { onOpenInfo(InfoDoc.AGREEMENT) },
             )
-            Text("和", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextSecondary)
+            Text(" and ", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextSecondary)
             Text(
-                "《隐私政策》",
+                "Privacy Policy",
                 style = MaterialTheme.typography.bodySmall,
                 color = BrandColors.Red,
                 modifier = Modifier.clickable { onOpenInfo(InfoDoc.PRIVACY) },

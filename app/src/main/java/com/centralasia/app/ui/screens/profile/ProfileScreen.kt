@@ -109,12 +109,12 @@ fun ProfileScreen(
                 Spacer(Modifier.width(Spacing.lg))
                 Column(Modifier.weight(1f)) {
                     Text(
-                        if (prefs.isLoggedIn) prefs.nickname!! else "点击登录",
+                        if (prefs.isLoggedIn) prefs.nickname!! else "Tap to log in",
                         style = MaterialTheme.typography.headlineSmall,
                         color = BrandColors.Ink,
                     )
                     Text(
-                        if (prefs.isLoggedIn) "欢迎使用中亚易行" else "登录后同步您的预约与收藏",
+                        if (prefs.isLoggedIn) "Welcome to Central Asia" else "Log in to keep your bookings and favorites",
                         style = MaterialTheme.typography.bodySmall,
                         color = BrandColors.TextSecondary,
                     )
@@ -125,23 +125,23 @@ fun ProfileScreen(
             // Counters
             AppCard(Modifier.fillMaxWidth()) {
                 Row(Modifier.padding(vertical = Spacing.lg)) {
-                    Counter("我的预约", state.bookingCount, Modifier.weight(1f)) { onOpenRecords(BookingKind.BOOKING) }
-                    Counter("我的咨询", state.consultCount, Modifier.weight(1f)) { onOpenRecords(BookingKind.CONSULT) }
-                    Counter("我的收藏", state.favoriteCount, Modifier.weight(1f), onOpenFavorites)
+                    Counter("My Bookings", state.bookingCount, Modifier.weight(1f)) { onOpenRecords(BookingKind.BOOKING) }
+                    Counter("My Inquiries", state.consultCount, Modifier.weight(1f)) { onOpenRecords(BookingKind.CONSULT) }
+                    Counter("My Favorites", state.favoriteCount, Modifier.weight(1f), onOpenFavorites)
                 }
             }
 
             MenuGroup {
-                MenuItem(Icons.Outlined.CalendarMonth, "我的预约") { onOpenRecords(BookingKind.BOOKING) }
-                MenuItem(Icons.Outlined.QuestionAnswer, "我的咨询") { onOpenRecords(BookingKind.CONSULT) }
-                MenuItem(Icons.Outlined.FavoriteBorder, "我的收藏", onClick = onOpenFavorites)
+                MenuItem(Icons.Outlined.CalendarMonth, "My Bookings") { onOpenRecords(BookingKind.BOOKING) }
+                MenuItem(Icons.Outlined.QuestionAnswer, "My Inquiries") { onOpenRecords(BookingKind.CONSULT) }
+                MenuItem(Icons.Outlined.FavoriteBorder, "My Favorites", onClick = onOpenFavorites)
             }
 
             MenuGroup {
-                MenuItem(Icons.Outlined.LocationOn, "默认城市", value = prefs.city.zh) { showCity = true }
-                MenuItem(Icons.Outlined.Language, "语言", value = "简体中文") { showLanguage = true }
-                MenuItem(Icons.Outlined.Sync, "后台任务", value = "同步与提醒", onClick = onOpenBackgroundTasks)
-                MenuItem(Icons.Outlined.SupportAgent, "联系客服") { showService = true }
+                MenuItem(Icons.Outlined.LocationOn, "Default city", value = prefs.city.zh) { showCity = true }
+                MenuItem(Icons.Outlined.Language, "Language", value = "English") { showLanguage = true }
+                MenuItem(Icons.Outlined.Sync, "Background Tasks", value = "Sync & reminders", onClick = onOpenBackgroundTasks)
+                MenuItem(Icons.Outlined.SupportAgent, "Customer Service") { showService = true }
             }
 
             MenuGroup {
@@ -151,10 +151,10 @@ fun ProfileScreen(
             }
 
             if (prefs.isLoggedIn) {
-                SecondaryButton("退出登录", onClick = { confirmLogout = true }, modifier = Modifier.fillMaxWidth())
+                SecondaryButton("Log out", onClick = { confirmLogout = true }, modifier = Modifier.fillMaxWidth())
             }
             Text(
-                "中亚易行 · CENTRAL ASIA  v1.0",
+                "CENTRAL ASIA  v1.0",
                 style = MaterialTheme.typography.bodySmall,
                 color = BrandColors.TextTertiary,
                 modifier = Modifier.align(Alignment.CenterHorizontally),
@@ -166,7 +166,7 @@ fun ProfileScreen(
 
     if (showCity) {
         ChoiceDialog(
-            title = "默认城市",
+            title = "Default city",
             options = City.entries.map { it.zh to it.available },
             selected = prefs.city.zh,
             onSelect = { name ->
@@ -174,7 +174,7 @@ fun ProfileScreen(
                 showCity = false
             },
             onDismiss = { showCity = false },
-            disabledSuffix = "（即将开通）",
+            disabledSuffix = " (coming soon)",
         )
     }
 
@@ -182,12 +182,12 @@ fun ProfileScreen(
         // Architecture is ready for more locales (values-en / values-ru / values-kk);
         // phase 1 only ships Simplified Chinese.
         ChoiceDialog(
-            title = "语言",
-            options = listOf("简体中文" to true, "English" to false, "Русский" to false, "Қазақша" to false),
-            selected = "简体中文",
+            title = "Language",
+            options = listOf("English" to true, "中文" to false, "Русский" to false, "Қазақша" to false),
+            selected = "English",
             onSelect = { showLanguage = false },
             onDismiss = { showLanguage = false },
-            disabledSuffix = "（即将支持）",
+            disabledSuffix = " (coming soon)",
         )
     }
 
@@ -195,15 +195,15 @@ fun ProfileScreen(
         AlertDialog(
             onDismissRequest = { confirmLogout = false },
             containerColor = Color.White,
-            title = { Text("退出登录") },
-            text = { Text("退出后本机保存的预约与收藏仍会保留。", color = BrandColors.TextSecondary) },
+            title = { Text("Log out") },
+            text = { Text("Your bookings and favorites stay on this device after you log out.", color = BrandColors.TextSecondary) },
             confirmButton = {
                 TextButton(onClick = {
                     viewModel.logout()
                     confirmLogout = false
-                }) { Text("退出", color = BrandColors.Red) }
+                }) { Text("Log out", color = BrandColors.Red) }
             },
-            dismissButton = { TextButton(onClick = { confirmLogout = false }) { Text("取消", color = BrandColors.TextSecondary) } },
+            dismissButton = { TextButton(onClick = { confirmLogout = false }) { Text("Cancel", color = BrandColors.TextSecondary) } },
         )
     }
 }
@@ -279,6 +279,6 @@ private fun ChoiceDialog(
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("关闭", color = BrandColors.TextSecondary) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Close", color = BrandColors.TextSecondary) } },
     )
 }

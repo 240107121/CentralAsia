@@ -116,7 +116,7 @@ fun SectionHeader(
     }
 }
 
-/** "¥1,200 / 天" with the number emphasised in brand red. */
+/** "¥1,200 / day" with the number emphasised in brand red. */
 @Composable
 fun PriceText(item: ServiceItem, modifier: Modifier = Modifier, large: Boolean = false) {
     val numberStyle = if (large) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium
@@ -128,7 +128,7 @@ fun PriceText(item: ServiceItem, modifier: Modifier = Modifier, large: Boolean =
             }
             withStyle(SpanStyle(color = BrandColors.TextTertiary, fontSize = MaterialTheme.typography.bodySmall.fontSize)) {
                 append(Formatters.priceUnit(item))
-                if (item.price != null) append(" · 参考价")
+                if (item.price != null) append(" · from")
             }
         },
     )
@@ -166,7 +166,7 @@ fun FavoriteIconButton(isFavorite: Boolean, onClick: () -> Unit, modifier: Modif
     ) {
         Icon(
             imageVector = if (isFavorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
-            contentDescription = if (isFavorite) "取消收藏" else "收藏",
+            contentDescription = if (isFavorite) "Remove from favorites" else "Save",
             tint = if (isFavorite) BrandColors.Red else BrandColors.Ink,
             modifier = Modifier.size(20.dp),
         )
@@ -273,7 +273,7 @@ fun InfoRow(label: String, value: String, modifier: Modifier = Modifier) {
 
 /** Honest notice that phase-1 content is demo data. */
 @Composable
-fun DemoDataNotice(modifier: Modifier = Modifier, text: String = "当前为演示数据，服务人员、车辆、房源及价格均为示例，正式信息以客服确认为准。") {
+fun DemoDataNotice(modifier: Modifier = Modifier, text: String = "Demo data: translators, vehicles, properties and prices are examples only. Final details are confirmed by our team.") {
     Row(
         modifier = modifier
             .fillMaxWidth()

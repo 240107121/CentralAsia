@@ -32,7 +32,7 @@ import com.centralasia.app.ui.theme.CentralAsiaTheme
 
 /**
  * Code-drawn version of the brand logo:
- * red vertical "易 / 行", an abstract Kazakh ram-horn (koshkar-muiz) ornament,
+ * red vertical "C / A", an abstract Kazakh ram-horn (koshkar-muiz) ornament,
  * and a small "CENTRAL ASIA" line underneath.
  *
  * The final calligraphy artwork should come from a designer; when it is ready,
@@ -50,8 +50,8 @@ fun BrandLogo(modifier: Modifier = Modifier, glyphSize: Dp = 56.dp, showEnglish:
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Box {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("易", style = glyphStyle)
-                Text("行", style = glyphStyle)
+                Text("C", style = glyphStyle)
+                Text("A", style = glyphStyle)
             }
             KazakhOrnament(
                 modifier = Modifier
@@ -83,14 +83,14 @@ fun BrandHeader(modifier: Modifier = Modifier) {
             color = BrandColors.Red,
         )
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Text("易", style = small)
-            Text("行", style = small)
+            Text("C", style = small)
+            Text("A", style = small)
         }
         Spacer(Modifier.width(10.dp))
         Column {
-            Text("中亚易行", style = MaterialTheme.typography.titleLarge, color = BrandColors.Ink)
+            Text("Central Asia", style = MaterialTheme.typography.titleLarge, color = BrandColors.Ink)
             Text(
-                "CENTRAL ASIA",
+                "TRAVEL · BUSINESS · LIFE",
                 style = MaterialTheme.typography.labelSmall,
                 color = BrandColors.Red,
             )
