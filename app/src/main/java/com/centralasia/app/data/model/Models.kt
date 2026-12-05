@@ -135,6 +135,8 @@ data class TravelInfo(
     val windSpeed: Double,
     val cnyToKzt: Double?,
     val rateUpdatedAt: String?,
+    /** Set when this value comes from the offline cache written by the background worker. */
+    val cachedAt: Long? = null,
 )
 
 data class Country(

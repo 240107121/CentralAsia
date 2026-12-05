@@ -40,6 +40,10 @@ interface BookingDao {
     @Query("SELECT * FROM bookings WHERE id = :id")
     suspend fun getById(id: Long): BookingEntity?
 
+    /** Requirement 10 – used by BookingReminderWorker: records on [dates] that are not cancelled. */
+    @Query("SELECT * FROM bookings WHERE date IN (:dates) AND status != 'CANCELLED' ORDER BY date, time")
+    suspend fun getActiveOn(dates: List<String>): List<BookingEntity>
+
     /** Create – returns the generated row id */
     @Insert
     suspend fun insert(booking: BookingEntity): Long

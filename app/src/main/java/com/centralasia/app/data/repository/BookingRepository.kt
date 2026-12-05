@@ -12,6 +12,9 @@ class BookingRepository(private val bookingDao: BookingDao) {
     fun observeBookings(kind: BookingKind? = null): Flow<List<BookingEntity>> =
         if (kind == null) bookingDao.observeAll() else bookingDao.observeByKind(kind.name)
 
+    /** Active (not cancelled) records whose service date is one of [dates] ("yyyy-MM-dd"). */
+    suspend fun activeOn(dates: List<String>): List<BookingEntity> = bookingDao.getActiveOn(dates)
+
     suspend fun getBooking(id: Long): BookingEntity? = bookingDao.getById(id)
 
     /** Create when id == 0, otherwise Update. Returns the record id. */
