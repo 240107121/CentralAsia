@@ -19,6 +19,10 @@ Central Asia is an Android app that connects Chinese travellers and companies wi
 |---|---|
 | 240107121 | Everything: architecture, UI, navigation, networking, local storage, WorkManager background tasks |
 
+## AI assistance
+
+This project was built with the help of Claude Code (AI assistant).
+
 ## Main features
 
 - **Home**: brand header, city switcher, search, entries for the four services, live weather and exchange rate, recommendations per service, popular cities, local services, customer service
