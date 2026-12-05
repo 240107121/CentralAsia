@@ -1,167 +1,167 @@
-# 中亚易行 · CENTRAL ASIA
+# CENTRAL ASIA
 
-> 让中亚出行与商务服务更简单
+> Making travel and business in Central Asia simple
 
-中亚易行是一个连接中国用户与中亚本地优质服务资源的 Android 应用。第一阶段重点服务哈萨克斯坦的阿拉木图和阿斯塔纳，提供四大业务：
+Central Asia is an Android app that connects Chinese travellers and companies with trusted local services in Central Asia. Phase 1 focuses on Almaty and Astana in Kazakhstan and offers four service lines:
 
-| 业务 | 内容 |
+| Service | What it covers |
 |---|---|
-| 专业翻译 | 商务陪同、会议、谈判、展会、生活及出行翻译（中文 / 俄语 / 哈萨克语） |
-| 品牌车队 | 机场接送、商务接待、专车、包车、市内用车、跨城咨询 |
-| 精选房产 | 高品质公寓、房屋租赁、商业地产、房产咨询、实地看房 |
-| 本地服务 | 本地生活、商务考察、资源对接、出行咨询 |
+| Translation | Business escort, conferences, negotiations, exhibitions, daily life and travel interpreting (Chinese / Russian / Kazakh) |
+| Fleet | Airport transfers, business reception, private car, charter, city rides, intercity inquiries |
+| Properties | Premium apartments, rentals, commercial property, property advice, on-site viewings |
+| Local Services | Daily life advice, business trips, local business connections, travel advice |
 
-> ⚠️ 第一阶段使用**演示数据**：翻译员、车辆、房源均标注“示例”，价格仅供参考，没有编造真实评价。
+> ⚠️ Phase 1 uses **demo data**: translators, vehicles and properties are marked "example", prices are for reference only, and no real reviews are invented.
 
-## 小组成员
+## Team
 
-| 姓名 | 负责内容 |
+| Member | Contribution |
 |---|---|
-| 240107121 | 全部功能：架构、界面、导航、网络请求、本地存储、WorkManager 后台任务 |
+| 240107121 | Everything: architecture, UI, navigation, networking, local storage, WorkManager background tasks |
 
-## 主要功能
+## Main features
 
-- **首页**：品牌标识、城市切换、搜索、四大业务入口、实时天气与汇率、各业务推荐、热门城市、本地服务、客服入口
-- **服务**：四大业务卡片，每个业务进入独立列表
-- **列表**：关键词搜索、城市筛选、类型筛选、排序（排序方式会被记住）
-- **详情**：大图、服务信息、价格、收藏、预约 / 咨询入口
-- **预约与咨询**：服务类型、城市、日期、时间、地点、需求、联系方式，带表单校验，提交后生成记录
-- **我的预约 / 我的咨询**：查看、修改、取消、删除记录
-- **收藏**：在任何列表或详情页一键收藏，按业务分类查看
-- **登录**：纯白页面，昵称登录，同意用户协议和隐私政策
-- **后台任务**（我的 → 后台任务）：WorkManager 每 6 小时同步天气与汇率（离线时首页显示缓存），每天 9:00 检查今明两天的预约并发送通知，可手动“立即同步 / 立即检查”
-- **中亚五国概览**：从世界银行 API 获取国家信息和人口，用 Coil 加载国旗
+- **Home**: brand header, city switcher, search, entries for the four services, live weather and exchange rate, recommendations per service, popular cities, local services, customer service
+- **Services**: one card per service line, each opening its own listing
+- **Listing**: keyword search, city filter, type filter, sorting (the sort order is remembered)
+- **Details**: large photo, service info, price, favorite button, booking / inquiry entry
+- **Booking & inquiry**: service type, city, date, time, location, requirements and contact, with form validation; submitting creates a record
+- **My Bookings / My Inquiries**: view, edit, cancel and delete records
+- **Favorites**: save from any listing or details page, grouped by service line
+- **Login**: clean white page, nickname login, accept Terms of Service and Privacy Policy
+- **Background Tasks** (Profile → Background Tasks): WorkManager syncs weather and exchange rate every 6 hours (Home shows the cache when offline) and checks today's and tomorrow's bookings every day at 9:00 to send notifications; both can be started manually with "Sync now" / "Check now"
+- **Central Asia at a Glance**: country info and population from the World Bank API, flags loaded with Coil
 
-## 技术栈
+## Technologies
 
 - Kotlin + Jetpack Compose + Material 3
-- MVVM（ViewModel + StateFlow）
-- Navigation Compose（底部 4 个 Tab + 二级页面，路由传参）
-- Retrofit + Gson + OkHttp + Kotlin Coroutines（要求 8）
-- Coil（网络图片）
-- Room（收藏、预约记录的增删改查）+ DataStore（城市、排序、登录昵称、提醒开关、离线缓存）（要求 9）
-- WorkManager（CoroutineWorker、周期任务、网络约束、重试退避、通知）（要求 10）
+- MVVM (ViewModel + StateFlow)
+- Navigation Compose (4 bottom tabs + secondary screens, route arguments)
+- Retrofit + Gson + OkHttp + Kotlin Coroutines (Requirement 8)
+- Coil (network images)
+- Room (CRUD for favorites and booking records) + DataStore (city, sort order, nickname, reminder switch, offline cache) (Requirement 9)
+- WorkManager (CoroutineWorker, periodic work, network constraint, retry back-off, notifications) (Requirement 10)
 
-## 项目结构
+## Project structure
 
 ```
 app/src/main/java/com/centralasia/app/
-├── CentralAsiaApp.kt          Application，创建 AppContainer，配置 Coil
-├── AppContainer.kt            手动依赖注入：数据库、DataStore、Retrofit、Repository
+├── CentralAsiaApp.kt          Application: creates AppContainer, configures Coil, registers background work
+├── AppContainer.kt            Manual dependency injection: database, DataStore, Retrofit, repositories
 ├── MainActivity.kt
 ├── data/
-│   ├── model/                 领域模型：ServiceItem、City、ServiceCategory、TravelInfo、Country…
-│   ├── mock/MockData.kt       第一阶段演示数据
-│   ├── local/                 Room：Entity、DAO、AppDatabase
-│   ├── prefs/                 DataStore：UserPreferencesRepository、BackgroundSyncStore（后台同步结果）
-│   ├── remote/                Retrofit 接口、DTO、NetworkModule
-│   └── repository/            ServiceRepository、BookingRepository、TravelInfoRepository
-├── work/                      WorkManager：两个 Worker、BackgroundWorkScheduler、Notifications
+│   ├── model/                 Domain models: ServiceItem, City, ServiceCategory, TravelInfo, Country…
+│   ├── mock/MockData.kt       Phase 1 demo data
+│   ├── local/                 Room: entities, DAOs, AppDatabase
+│   ├── prefs/                 DataStore: UserPreferencesRepository, BackgroundSyncStore (background sync results)
+│   ├── remote/                Retrofit interfaces, DTOs, NetworkModule
+│   └── repository/            ServiceRepository, BookingRepository, TravelInfoRepository
+├── work/                      WorkManager: two workers, BackgroundWorkScheduler, Notifications
 └── ui/
-    ├── theme/                 设计规范：颜色、字体、间距、圆角、图片比例
-    ├── components/            可复用组件：按钮、卡片、输入框、状态视图、Logo…
-    ├── navigation/Routes.kt   所有路由与参数
-    ├── common/                UiState、格式化工具
-    ├── screens/               每个页面 = Screen + ViewModel
+    ├── theme/                 Design tokens: colors, typography, spacing, corner radius, image ratios
+    ├── components/            Reusable components: buttons, cards, inputs, state views, logo…
+    ├── navigation/Routes.kt   All routes and arguments
+    ├── common/                UiState, formatters
+    ├── screens/               Every screen = Screen + ViewModel
     ├── AppViewModelProvider.kt
-    └── CentralAsiaRoot.kt     底部导航 + NavHost
+    └── CentralAsiaRoot.kt     Bottom navigation + NavHost
 ```
 
-## 要求 8：REST API（Retrofit）
+## Requirement 8: REST API (Retrofit)
 
-| API | 用途 | 页面 |
+| API | Purpose | Screen |
 |---|---|---|
-| Open-Meteo `api.open-meteo.com/v1/forecast` | 当前城市实时天气 | 首页“实时出行信息” |
-| ExchangeRate-API `open.er-api.com/v6/latest/CNY` | 人民币 → 坚戈汇率 | 首页“实时出行信息” |
-| World Bank `api.worldbank.org/v2/country/...` | 中亚五国信息与人口 | 中亚五国概览 |
+| Open-Meteo `api.open-meteo.com/v1/forecast` | Live weather for the current city | Home, "Live Travel Info" |
+| ExchangeRate-API `open.er-api.com/v6/latest/CNY` | CNY → KZT exchange rate | Home, "Live Travel Info" |
+| World Bank `api.worldbank.org/v2/country/...` | Country info and population for the five Central Asian countries | Central Asia at a Glance |
 
-数据流向：
+Data flow:
 
 ```
-Retrofit 接口 (data/remote/Apis.kt)
-   ↓ suspend 函数，在协程中执行
-TravelInfoRepository        把 DTO 转成领域模型，两个请求用 async 并行
+Retrofit interface (data/remote/Apis.kt)
+   ↓ suspend functions, run in coroutines
+TravelInfoRepository        maps DTOs to domain models; two requests run in parallel with async
    ↓
 HomeViewModel / CountriesViewModel
    ↓ StateFlow<UiState<T>>   Loading / Success / Error / Empty
-Compose 页面               collectAsStateWithLifecycle()，每种状态一个界面，Error 带“重试”按钮
+Compose screens             collectAsStateWithLifecycle(), one UI per state; Error has a "Retry" button
 ```
 
-**演示加载和错误**：打开飞行模式后进入“中亚五国概览”，会显示错误页；关闭飞行模式后点“重试”即可恢复。在搜索框里输入不存在的国家名，会显示 Empty 状态。
+**Demo of loading and errors**: turn on airplane mode and open "Central Asia at a Glance" to see the error state; turn it off and tap "Retry" to recover. Typing a country name that doesn't exist in the search box shows the Empty state.
 
-## 要求 9：本地存储（Room + DataStore）
+## Requirement 9: Local storage (Room + DataStore)
 
-| 存储 | 内容 | CRUD |
+| Storage | Content | CRUD |
 |---|---|---|
-| Room `favorites` 表 | 收藏的服务 | 新建（收藏）、读取（收藏页）、删除（取消收藏） |
-| Room `bookings` 表 | 预约 / 咨询记录 | 新建（提交表单）、读取（我的预约）、更新（修改、取消）、删除 |
-| DataStore | 当前城市、列表排序方式、登录昵称 | 关闭 App 再打开后仍然保留 |
+| Room `favorites` table | Saved services | Create (save), Read (Favorites tab), Delete (remove) |
+| Room `bookings` table | Booking / inquiry records | Create (submit form), Read (My Bookings), Update (edit, cancel), Delete |
+| DataStore | Current city, sort order, nickname, reminder switch | Kept after the app is closed and reopened |
 
-DAO 返回 `Flow`，ViewModel 用 `stateIn` 转成 `StateFlow`，数据库一变化，界面就自动刷新。
+DAOs return `Flow`; ViewModels turn them into `StateFlow` with `stateIn`, so the UI refreshes automatically whenever the database changes.
 
-## 要求 10：WorkManager 后台任务
+## Requirement 10: WorkManager background tasks
 
-入口：**我的 → 后台任务**。页面实时显示每个任务的 `WorkInfo` 状态（已排队 / 运行中 / 已完成 / 失败 / 等待重试）和下次运行时间。
+Entry: **Profile → Background Tasks**. The screen shows the live `WorkInfo` state of each task (queued / running / completed / failed / waiting to retry) and its next run time.
 
-| Worker | 类型 | 约束与策略 | 作用 |
+| Worker | Type | Constraints & policy | What it does |
 |---|---|---|---|
-| `TravelInfoSyncWorker` | `PeriodicWorkRequest`，每 6 小时 | 需联网；失败后指数退避重试，最多 3 次 | 下载当前城市天气和人民币→坚戈汇率，存入 DataStore。没网时首页显示这份缓存并标注“离线缓存” |
-| `BookingReminderWorker` | `PeriodicWorkRequest`，每天 9:00 | 可在页面上开关（开关状态存 DataStore） | 查询 Room 中今天和明天未取消的预约，逐条发送通知，点击通知打开 App |
+| `TravelInfoSyncWorker` | `PeriodicWorkRequest`, every 6 hours | Network required; exponential back-off, up to 3 retries | Downloads weather and the CNY→KZT rate for the current city and saves them in DataStore. When offline, Home shows this cache labelled "Offline cache" |
+| `BookingReminderWorker` | `PeriodicWorkRequest`, daily at 9:00 | Can be switched on/off on the screen (stored in DataStore) | Queries Room for active bookings today and tomorrow and posts one notification each; tapping it opens the app |
 
-- 两个 Worker 都继承 `CoroutineWorker`，`doWork()` 是 `suspend` 函数，直接调用 Repository 的挂起函数（Retrofit / Room / DataStore），没有回调和手动线程
-- 所有任务都用 `enqueueUniqueWork` / `enqueueUniquePeriodicWork` 注册，每次启动 App 都不会重复创建
-- `BackgroundWorkScheduler` 是唯一调用 WorkManager 的类；`BackgroundTasksViewModel` 用 `getWorkInfosForUniqueWorkFlow` + `combine` 把任务状态、DataStore 结果合并成一个 `StateFlow`
-- Android 13+ 运行时申请 `POST_NOTIFICATIONS` 权限
+- Both workers extend `CoroutineWorker`; `doWork()` is a `suspend` function that calls the repositories' suspend functions (Retrofit / Room / DataStore) directly — no callbacks, no manual threads
+- All tasks are registered with `enqueueUniqueWork` / `enqueueUniquePeriodicWork`, so launching the app again never creates duplicates
+- `BackgroundWorkScheduler` is the only class that talks to WorkManager; `BackgroundTasksViewModel` merges task states and DataStore results into one `StateFlow` with `getWorkInfosForUniqueWorkFlow` + `combine`
+- On Android 13+ the app asks for the `POST_NOTIFICATIONS` permission at runtime
 
-**答辩演示步骤**
+**Defense demo steps**
 
-1. 我的 → 后台任务 → 点“立即同步”，状态从“正在运行”变为“已完成”，“上次同步”显示时间和缓存内容
-2. 打开飞行模式回到首页，天气卡片显示“离线缓存”和同步时间
-3. 提交一个服务日期为明天的预约 → 后台任务 → 点“立即检查”，通知栏出现预约提醒
-4. 用 `adb shell dumpsys jobscheduler | grep centralasia` 可以看到系统里排队的周期任务
+1. Profile → Background Tasks → tap "Sync now": the status goes from "Running…" to "Completed", and "Last sync" shows the time and cached data
+2. Turn on airplane mode and go back to Home: the weather card shows "Offline cache" and the sync time
+3. Submit a booking for tomorrow → Background Tasks → tap "Check now": a booking reminder appears in the notification shade
+4. `adb shell dumpsys jobscheduler | grep centralasia` lists the periodic jobs queued in the system
 
-## 要求 11：最终集成
+## Requirement 11: Final integration
 
-| 要求 | 实现位置 |
+| Requirement | Where |
 |---|---|
-| MVVM | 每个页面 = Composable Screen + ViewModel（`StateFlow`），数据只从 Repository 获取 |
-| Navigation | `ui/navigation/Routes.kt` + `CentralAsiaRoot.kt`：底部 4 个 Tab + 11 个二级页面，路由传参 |
-| API | Open-Meteo、ExchangeRate-API、World Bank（要求 8） |
-| Room | 收藏、预约 / 咨询记录的增删改查（要求 9），预约提醒 Worker 也读取它 |
-| DataStore | 城市、排序、昵称、提醒开关、离线天气缓存 |
-| 高级功能 | WorkManager（要求 10） |
+| MVVM | Every screen = Composable Screen + ViewModel (`StateFlow`); data only comes from repositories |
+| Navigation | `ui/navigation/Routes.kt` + `CentralAsiaRoot.kt`: 4 bottom tabs + 11 secondary screens, route arguments |
+| API | Open-Meteo, ExchangeRate-API, World Bank (Requirement 8) |
+| Room | CRUD for favorites and booking / inquiry records (Requirement 9); also read by the reminder worker |
+| DataStore | City, sort order, nickname, reminder switch, offline weather cache |
+| Advanced feature | WorkManager (Requirement 10) |
 
-## 截图
+## Screenshots
 
-截图放在 `docs/screenshots/`。
+Screenshots are in `docs/screenshots/`.
 
-| 首页 | 服务列表 | 详情 | 预约表单 |
+| Home | Listing | Details | Booking form |
 |---|---|---|---|
-| ![首页](docs/screenshots/home.png) | ![列表](docs/screenshots/listing.png) | ![详情](docs/screenshots/detail.png) | ![预约](docs/screenshots/booking.png) |
+| ![Home](docs/screenshots/home.png) | ![Listing](docs/screenshots/listing.png) | ![Details](docs/screenshots/detail.png) | ![Booking](docs/screenshots/booking.png) |
 
-| 我的预约 | 中亚五国 | 我的 | 后台任务 |
+| My Bookings | Central Asia at a Glance | Profile | Background Tasks |
 |---|---|---|---|
-| ![我的预约](docs/screenshots/records.png) | ![中亚五国](docs/screenshots/countries.png) | ![我的](docs/screenshots/profile.png) | ![后台任务](docs/screenshots/background_tasks.png) |
+| ![My Bookings](docs/screenshots/records.png) | ![Countries](docs/screenshots/countries.png) | ![Profile](docs/screenshots/profile.png) | ![Background Tasks](docs/screenshots/background_tasks.png) |
 
-## 设计规范
+## Design system
 
-- 纯白背景，品牌红 `#C8102E` 只作为强调色，文字用黑色和深灰
-- 统一的间距（4dp 网格，页面边距 20dp）、圆角（8 / 12 / 16dp）和图片比例（16:9、4:3、2:1）
-- 统一使用 Material Outlined 图标，卡片带浅阴影和细边框
-- 所有设计 Token 在 `ui/theme/`，修改一处即可全局生效
+- White background; brand red `#C8102E` is used only as an accent, text is black and dark grey
+- Consistent spacing (4dp grid, 20dp page margin), corner radius (8 / 12 / 16dp) and image ratios (16:9, 4:3, 2:1)
+- Material Outlined icons throughout; cards have a soft shadow and a thin border
+- All design tokens live in `ui/theme/`, so one change applies everywhere
 
-## 多语言
+## Languages
 
-默认语言为简体中文。`res/values-en`、`values-ru`、`values-kk` 已预留英文、俄文和哈萨克文资源，`locales_config.xml` 已声明。后续把界面文字迁移到 `strings.xml` 即可支持切换。
+The app UI is in English. `res/values-en`, `values-ru` and `values-kk` are prepared for English, Russian and Kazakh resources, and `locales_config.xml` declares them. Moving the UI text into `strings.xml` will allow switching languages later.
 
-## 运行
+## Running
 
-1. 用 Android Studio（Ladybug 或更新版本）打开本文件夹
-2. 等待 Gradle 同步完成
-3. 选择模拟器或真机（Android 8.0 / API 26 及以上），点击 Run
+1. Open this folder in Android Studio (Ladybug or newer)
+2. Wait for the Gradle sync to finish
+3. Choose an emulator or device (Android 8.0 / API 26 or higher) and click Run
 
-## 图片来源
+## Image credits
 
-- 车辆、房产、服务配图：Unsplash（仅作版式演示）
-- 城市照片：Wikimedia Commons
-- 国旗：flagcdn.com
+- Vehicle, property and service photos: Unsplash (layout demo only)
+- City photos: Wikimedia Commons
+- Flags: flagcdn.com
