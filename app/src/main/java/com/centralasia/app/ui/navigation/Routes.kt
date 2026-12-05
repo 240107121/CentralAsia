@@ -21,6 +21,7 @@ object Routes {
     const val SEARCH = "search"
     const val COUNTRIES = "countries"
     const val INFO = "info/{doc}"
+    const val BACKGROUND_TASKS = "background_tasks"
 
     object Args {
         const val CATEGORY = "category"

@@ -55,6 +55,7 @@ import com.centralasia.app.data.model.ServiceCategory
 import com.centralasia.app.data.model.ServiceItem
 import com.centralasia.app.data.model.TravelInfo
 import com.centralasia.app.ui.AppViewModelProvider
+import com.centralasia.app.ui.common.Formatters
 import com.centralasia.app.ui.common.UiState
 import com.centralasia.app.ui.components.AppCard
 import com.centralasia.app.ui.components.BrandHeader
@@ -260,7 +261,8 @@ private fun TravelInfoCard(state: UiState<TravelInfo>, city: City, onRetry: () -
         Column(Modifier.padding(Spacing.lg)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("${city.zh}实时出行信息", style = MaterialTheme.typography.titleMedium, color = BrandColors.Ink, modifier = Modifier.weight(1f))
-                SmallTag("实时数据", highlighted = true)
+                val cached = (state as? UiState.Success)?.data?.cachedAt != null
+                SmallTag(if (cached) "离线缓存" else "实时数据", highlighted = !cached)
             }
             Spacer(Modifier.height(Spacing.md))
             when (state) {
@@ -277,7 +279,20 @@ private fun TravelInfoCard(state: UiState<TravelInfo>, city: City, onRetry: () -
                     Text("暂时没有可显示的数据", style = MaterialTheme.typography.bodyMedium, color = BrandColors.TextSecondary, modifier = Modifier.weight(1f))
                     TextButton(onClick = onRetry) { Text("刷新", color = BrandColors.Red) }
                 }
-                is UiState.Success -> TravelInfoContent(state.data)
+                is UiState.Success -> {
+                    TravelInfoContent(state.data)
+                    state.data.cachedAt?.let { cachedAt ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                "网络不可用，显示后台同步于 ${Formatters.dateTime(cachedAt)} 的数据",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = BrandColors.TextSecondary,
+                                modifier = Modifier.weight(1f),
+                            )
+                            TextButton(onClick = onRetry) { Text("重试", color = BrandColors.Red) }
+                        }
+                    }
+                }
             }
             Spacer(Modifier.height(Spacing.sm))
             Text("数据来源：Open-Meteo · ExchangeRate-API", style = MaterialTheme.typography.bodySmall, color = BrandColors.TextTertiary)

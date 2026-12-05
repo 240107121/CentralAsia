@@ -6,6 +6,8 @@ import com.centralasia.app.data.model.City
 import com.centralasia.app.data.model.ServiceCategory
 import com.centralasia.app.data.model.ServiceItem
 import com.centralasia.app.data.model.TravelInfo
+import com.centralasia.app.data.prefs.BackgroundSyncStore
+import com.centralasia.app.data.prefs.SyncSource
 import com.centralasia.app.data.prefs.UserPreferencesRepository
 import com.centralasia.app.data.repository.ServiceRepository
 import com.centralasia.app.data.repository.TravelInfoRepository
@@ -34,6 +36,7 @@ class HomeViewModel(
     private val serviceRepository: ServiceRepository,
     private val travelInfoRepository: TravelInfoRepository,
     private val preferencesRepository: UserPreferencesRepository,
+    private val backgroundSyncStore: BackgroundSyncStore,
 ) : ViewModel() {
 
     /** Recommendations re-sort whenever the saved city (DataStore) changes. */
@@ -74,13 +77,25 @@ class HomeViewModel(
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
             _travelInfo.value = UiState.Loading
+            val city = currentCity
             _travelInfo.value = try {
-                val info = travelInfoRepository.getTravelInfo(currentCity)
-                if (info == null) UiState.Empty else UiState.Success(info)
+                val info = travelInfoRepository.getTravelInfo(city)
+                if (info == null) {
+                    UiState.Empty
+                } else {
+                    backgroundSyncStore.saveTravelInfo(info, SyncSource.APP)
+                    UiState.Success(info)
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                UiState.Error(e.toUserMessage())
+                // Requirement 10: offline → show the snapshot saved by TravelInfoSyncWorker.
+                val cached = backgroundSyncStore.cachedTravelInfo(city)
+                if (cached != null) {
+                    UiState.Success(cached.info.copy(cachedAt = cached.syncedAt))
+                } else {
+                    UiState.Error(e.toUserMessage())
+                }
             }
         }
     }

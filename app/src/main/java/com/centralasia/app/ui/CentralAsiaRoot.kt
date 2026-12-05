@@ -46,6 +46,7 @@ import com.centralasia.app.ui.screens.home.HomeScreen
 import com.centralasia.app.ui.screens.info.InfoScreen
 import com.centralasia.app.ui.screens.listing.ListingScreen
 import com.centralasia.app.ui.screens.login.LoginScreen
+import com.centralasia.app.ui.screens.background.BackgroundTasksScreen
 import com.centralasia.app.ui.screens.profile.ProfileScreen
 import com.centralasia.app.ui.screens.records.RecordsScreen
 import com.centralasia.app.ui.screens.search.SearchScreen
@@ -140,6 +141,7 @@ private fun AppNavHost(navController: NavHostController, modifier: Modifier) {
                 onOpenRecords = { navController.navigate(Routes.records(it)) },
                 onOpenFavorites = { navController.navigateToTab(Routes.FAVORITES) },
                 onOpenInfo = { navController.navigate(Routes.info(it)) },
+                onOpenBackgroundTasks = { navController.navigate(Routes.BACKGROUND_TASKS) },
                 onConsult = openConsult,
             )
         }
@@ -199,6 +201,9 @@ private fun AppNavHost(navController: NavHostController, modifier: Modifier) {
         }
         composable(Routes.COUNTRIES) {
             CountriesScreen(onBack = back)
+        }
+        composable(Routes.BACKGROUND_TASKS) {
+            BackgroundTasksScreen(onBack = back)
         }
         composable(
             route = Routes.INFO,

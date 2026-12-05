@@ -7,6 +7,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.centralasia.app.AppContainer
 import com.centralasia.app.CentralAsiaApp
+import com.centralasia.app.ui.screens.background.BackgroundTasksViewModel
 import com.centralasia.app.ui.screens.booking.BookingViewModel
 import com.centralasia.app.ui.screens.countries.CountriesViewModel
 import com.centralasia.app.ui.screens.detail.DetailViewModel
@@ -26,7 +27,7 @@ object AppViewModelProvider {
     val Factory: ViewModelProvider.Factory = viewModelFactory {
         initializer {
             val c = container()
-            HomeViewModel(c.serviceRepository, c.travelInfoRepository, c.userPreferencesRepository)
+            HomeViewModel(c.serviceRepository, c.travelInfoRepository, c.userPreferencesRepository, c.backgroundSyncStore)
         }
         initializer {
             val c = container()
@@ -46,6 +47,10 @@ object AppViewModelProvider {
         initializer { RecordsViewModel(createSavedStateHandle(), container().bookingRepository) }
         initializer { SearchViewModel(container().serviceRepository) }
         initializer { CountriesViewModel(container().travelInfoRepository) }
+        initializer {
+            val c = container()
+            BackgroundTasksViewModel(c.workScheduler, c.backgroundSyncStore, c.userPreferencesRepository)
+        }
     }
 }
 

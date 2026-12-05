@@ -28,6 +28,7 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.SupportAgent
+import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -68,6 +69,7 @@ fun ProfileScreen(
     onOpenFavorites: () -> Unit,
     onOpenInfo: (InfoDoc) -> Unit,
     onConsult: () -> Unit,
+    onOpenBackgroundTasks: () -> Unit,
     viewModel: ProfileViewModel = viewModel(factory = AppViewModelProvider.Factory),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -138,6 +140,7 @@ fun ProfileScreen(
             MenuGroup {
                 MenuItem(Icons.Outlined.LocationOn, "默认城市", value = prefs.city.zh) { showCity = true }
                 MenuItem(Icons.Outlined.Language, "语言", value = "简体中文") { showLanguage = true }
+                MenuItem(Icons.Outlined.Sync, "后台任务", value = "同步与提醒", onClick = onOpenBackgroundTasks)
                 MenuItem(Icons.Outlined.SupportAgent, "联系客服") { showService = true }
             }
 
