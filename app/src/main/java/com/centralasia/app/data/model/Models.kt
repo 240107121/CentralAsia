@@ -27,7 +27,7 @@ enum class ServiceCategory(
     ),
     PROPERTY(
         key = "property",
-        title = "Featured Properties",
+        title = "Properties",
         subtitle = "Premium apartments · Rentals · Commercial",
         subCategories = listOf("Premium apartment", "Rental", "Commercial property", "Property advice", "On-site viewing"),
         bookingKind = BookingKind.CONSULT,

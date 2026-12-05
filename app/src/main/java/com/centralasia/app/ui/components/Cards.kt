@@ -128,7 +128,7 @@ fun PriceText(item: ServiceItem, modifier: Modifier = Modifier, large: Boolean =
             }
             withStyle(SpanStyle(color = BrandColors.TextTertiary, fontSize = MaterialTheme.typography.bodySmall.fontSize)) {
                 append(Formatters.priceUnit(item))
-                if (item.price != null) append(" · from")
+                if (item.price != null) append(" · est.")
             }
         },
     )
@@ -140,6 +140,8 @@ fun SmallTag(text: String, modifier: Modifier = Modifier, highlighted: Boolean =
         text = text,
         style = MaterialTheme.typography.labelMedium,
         color = if (highlighted) BrandColors.Red else BrandColors.TextSecondary,
+        maxLines = 1,
+        softWrap = false,
         modifier = modifier
             .clip(Radius.Small)
             .background(if (highlighted) BrandColors.RedTint else BrandColors.SurfaceMuted)

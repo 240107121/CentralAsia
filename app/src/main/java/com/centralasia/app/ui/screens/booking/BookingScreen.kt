@@ -144,7 +144,7 @@ fun BookingScreen(
                     modifier = Modifier.weight(1f),
                 )
                 SelectField(
-                    label = "Date & time",
+                    label = "Time",
                     value = state.time,
                     placeholder = "Choose a time",
                     options = viewModel.timeOptions,

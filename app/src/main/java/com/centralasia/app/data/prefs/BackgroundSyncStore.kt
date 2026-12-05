@@ -21,7 +21,7 @@ import java.io.IOException
 val Context.backgroundSyncDataStore: DataStore<Preferences> by preferencesDataStore(name = "background_sync")
 
 /** Who wrote the cached travel info: the WorkManager worker or the Home screen. */
-enum class SyncSource(val label: String) { BACKGROUND("Background Tasks"), APP("Home refresh") }
+enum class SyncSource(val label: String) { BACKGROUND("background task"), APP("home refresh") }
 
 /** The last successful weather + exchange-rate snapshot. */
 data class TravelInfoSnapshot(

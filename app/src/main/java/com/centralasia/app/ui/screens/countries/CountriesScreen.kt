@@ -127,7 +127,9 @@ private fun CountryCard(country: Country) {
                 Spacer(Modifier.width(Spacing.md))
                 Column {
                     Text(country.nameZh, style = MaterialTheme.typography.titleMedium, color = BrandColors.Ink)
-                    Text(country.nameEn, style = MaterialTheme.typography.bodySmall, color = BrandColors.TextTertiary)
+                    if (country.nameEn != country.nameZh) {
+                        Text(country.nameEn, style = MaterialTheme.typography.bodySmall, color = BrandColors.TextTertiary)
+                    }
                 }
             }
             Spacer(Modifier.height(Spacing.sm))

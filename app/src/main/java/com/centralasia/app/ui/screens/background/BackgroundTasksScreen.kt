@@ -109,7 +109,7 @@ fun BackgroundTasksScreen(
                 val last = state.lastSync
                 InfoRow(
                     "Last sync",
-                    last?.let { "${Formatters.dateTime(it.syncedAt)}（${it.source.label}）" } ?: "Not synced yet",
+                    last?.let { "${Formatters.dateTime(it.syncedAt)} (${it.source.label})" } ?: "Not synced yet",
                 )
                 if (last != null) {
                     val rate = last.info.cnyToKzt?.let { String.format(Locale.US, "%.2f", it) } ?: "—"
