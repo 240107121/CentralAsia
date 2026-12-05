@@ -17,7 +17,7 @@
 
 | 姓名 | 负责内容 |
 |---|---|
-| 240107121 | 全部功能：架构、界面、导航、网络请求、本地存储 |
+| 240107121 | 全部功能：架构、界面、导航、网络请求、本地存储、WorkManager 后台任务 |
 
 ## 主要功能
 
@@ -29,6 +29,7 @@
 - **我的预约 / 我的咨询**：查看、修改、取消、删除记录
 - **收藏**：在任何列表或详情页一键收藏，按业务分类查看
 - **登录**：纯白页面，昵称登录，同意用户协议和隐私政策
+- **后台任务**（我的 → 后台任务）：WorkManager 每 6 小时同步天气与汇率（离线时首页显示缓存），每天 9:00 检查今明两天的预约并发送通知，可手动“立即同步 / 立即检查”
 - **中亚五国概览**：从世界银行 API 获取国家信息和人口，用 Coil 加载国旗
 
 ## 技术栈
@@ -38,7 +39,8 @@
 - Navigation Compose（底部 4 个 Tab + 二级页面，路由传参）
 - Retrofit + Gson + OkHttp + Kotlin Coroutines（要求 8）
 - Coil（网络图片）
-- Room（收藏、预约记录的增删改查）+ DataStore（城市、排序、登录昵称）（要求 9）
+- Room（收藏、预约记录的增删改查）+ DataStore（城市、排序、登录昵称、提醒开关、离线缓存）（要求 9）
+- WorkManager（CoroutineWorker、周期任务、网络约束、重试退避、通知）（要求 10）
 
 ## 项目结构
 
@@ -51,9 +53,10 @@ app/src/main/java/com/centralasia/app/
 │   ├── model/                 领域模型：ServiceItem、City、ServiceCategory、TravelInfo、Country…
 │   ├── mock/MockData.kt       第一阶段演示数据
 │   ├── local/                 Room：Entity、DAO、AppDatabase
-│   ├── prefs/                 DataStore：UserPreferencesRepository
+│   ├── prefs/                 DataStore：UserPreferencesRepository、BackgroundSyncStore（后台同步结果）
 │   ├── remote/                Retrofit 接口、DTO、NetworkModule
 │   └── repository/            ServiceRepository、BookingRepository、TravelInfoRepository
+├── work/                      WorkManager：两个 Worker、BackgroundWorkScheduler、Notifications
 └── ui/
     ├── theme/                 设计规范：颜色、字体、间距、圆角、图片比例
     ├── components/            可复用组件：按钮、卡片、输入框、状态视图、Logo…
@@ -95,6 +98,50 @@ Compose 页面               collectAsStateWithLifecycle()，每种状态一个�
 | DataStore | 当前城市、列表排序方式、登录昵称 | 关闭 App 再打开后仍然保留 |
 
 DAO 返回 `Flow`，ViewModel 用 `stateIn` 转成 `StateFlow`，数据库一变化，界面就自动刷新。
+
+## 要求 10：WorkManager 后台任务
+
+入口：**我的 → 后台任务**。页面实时显示每个任务的 `WorkInfo` 状态（已排队 / 运行中 / 已完成 / 失败 / 等待重试）和下次运行时间。
+
+| Worker | 类型 | 约束与策略 | 作用 |
+|---|---|---|---|
+| `TravelInfoSyncWorker` | `PeriodicWorkRequest`，每 6 小时 | 需联网；失败后指数退避重试，最多 3 次 | 下载当前城市天气和人民币→坚戈汇率，存入 DataStore。没网时首页显示这份缓存并标注“离线缓存” |
+| `BookingReminderWorker` | `PeriodicWorkRequest`，每天 9:00 | 可在页面上开关（开关状态存 DataStore） | 查询 Room 中今天和明天未取消的预约，逐条发送通知，点击通知打开 App |
+
+- 两个 Worker 都继承 `CoroutineWorker`，`doWork()` 是 `suspend` 函数，直接调用 Repository 的挂起函数（Retrofit / Room / DataStore），没有回调和手动线程
+- 所有任务都用 `enqueueUniqueWork` / `enqueueUniquePeriodicWork` 注册，每次启动 App 都不会重复创建
+- `BackgroundWorkScheduler` 是唯一调用 WorkManager 的类；`BackgroundTasksViewModel` 用 `getWorkInfosForUniqueWorkFlow` + `combine` 把任务状态、DataStore 结果合并成一个 `StateFlow`
+- Android 13+ 运行时申请 `POST_NOTIFICATIONS` 权限
+
+**答辩演示步骤**
+
+1. 我的 → 后台任务 → 点“立即同步”，状态从“正在运行”变为“已完成”，“上次同步”显示时间和缓存内容
+2. 打开飞行模式回到首页，天气卡片显示“离线缓存”和同步时间
+3. 提交一个服务日期为明天的预约 → 后台任务 → 点“立即检查”，通知栏出现预约提醒
+4. 用 `adb shell dumpsys jobscheduler | grep centralasia` 可以看到系统里排队的周期任务
+
+## 要求 11：最终集成
+
+| 要求 | 实现位置 |
+|---|---|
+| MVVM | 每个页面 = Composable Screen + ViewModel（`StateFlow`），数据只从 Repository 获取 |
+| Navigation | `ui/navigation/Routes.kt` + `CentralAsiaRoot.kt`：底部 4 个 Tab + 11 个二级页面，路由传参 |
+| API | Open-Meteo、ExchangeRate-API、World Bank（要求 8） |
+| Room | 收藏、预约 / 咨询记录的增删改查（要求 9），预约提醒 Worker 也读取它 |
+| DataStore | 城市、排序、昵称、提醒开关、离线天气缓存 |
+| 高级功能 | WorkManager（要求 10） |
+
+## 截图
+
+截图放在 `docs/screenshots/`。
+
+| 首页 | 服务列表 | 详情 | 预约表单 |
+|---|---|---|---|
+| ![首页](docs/screenshots/home.png) | ![列表](docs/screenshots/listing.png) | ![详情](docs/screenshots/detail.png) | ![预约](docs/screenshots/booking.png) |
+
+| 我的预约 | 中亚五国 | 我的 | 后台任务 |
+|---|---|---|---|
+| ![我的预约](docs/screenshots/records.png) | ![中亚五国](docs/screenshots/countries.png) | ![我的](docs/screenshots/profile.png) | ![后台任务](docs/screenshots/background_tasks.png) |
 
 ## 设计规范
 
